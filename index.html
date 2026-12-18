@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fim de Ano da Família do Ricardo · Rio de Janeiro</title>
-<meta name="description" content="Programação de 26/12/2026 a 03/01/2027: sugestões, atividades, horários e confirmação de presença.">
-<meta property="og:title" content="Fim de Ano da Família do Ricardo">
+<title>Shai e Matan no Rio de Janeiro</title>
+<meta name="description" content="Programação da família de 26/12/2026 a 03/01/2027: sugestões, atividades, horários e confirmação de presença.">
+<meta property="og:title" content="Shai e Matan no Rio de Janeiro">
 <meta property="og:description" content="Sugira passeios, vote nas ideias e confirme presença. Rio de Janeiro, 26/12 a 03/01.">
 <meta name="theme-color" content="#14352a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -254,7 +254,7 @@ dialog .acoes{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="marca">
-    <h1 id="nome-evento">Fim de Ano <span>da Família do Ricardo</span></h1>
+    <h1 id="nome-evento">Shai e Matan <span>no Rio de Janeiro</span></h1>
     <button class="eu" id="btn-eu" type="button">Quem é você?</button>
   </div>
   <nav class="dias" aria-label="Seções e dias da programação">
@@ -350,7 +350,7 @@ const ORDEM_CHUVA=["amanha","ccbb","aquario","mar","centrohistorico"];
 </script>
 <script>
 /* ======= configuração ======= */
-const NOME_EVENTO = { inicio: "Fim de Ano", destaque: "da Família do Ricardo" };
+const NOME_EVENTO = { inicio: "Shai e Matan", destaque: "no Rio de Janeiro" };
 const SUPABASE_URL = "https://rcwzvcgfojprtfakqxil.supabase.co";
 const SUPABASE_KEY = "sb_publishable_I7c-SWrE9w9tCSZrnAdSYQ_Pq2VGbkl";
 const REVEILLON = new Date("2027-01-01T00:00:00-03:00");
@@ -797,7 +797,7 @@ function renderInicio(){
   document.getElementById("conteudo").innerHTML=`
     <section class="hero" aria-labelledby="hero-t">
       <h2 id="hero-t">${esc(NOME_EVENTO.inicio)} <span>${esc(NOME_EVENTO.destaque)}</span></h2>
-      <p>Rio de Janeiro · 26 de dezembro a 3 de janeiro</p>
+      <p>Programação da família · 26 de dezembro a 3 de janeiro</p>
       <p class="contagem-titulo" id="cont-t">Faltam para o Réveillon</p>
       <div class="contagem" id="contagem" aria-labelledby="cont-t" role="timer"></div>
       <div style="margin-top:1.2rem;display:flex;gap:.5rem;flex-wrap:wrap">
@@ -1012,7 +1012,7 @@ main.addEventListener("focusout", async e=>{
 /* ======= início ======= */
 (function(){
   document.getElementById("nome-evento").innerHTML=`${esc(NOME_EVENTO.inicio)} <span>${esc(NOME_EVENTO.destaque)}</span>`;
-  document.title=`${NOME_EVENTO.inicio} ${NOME_EVENTO.destaque} · Rio de Janeiro`;
+  document.title=`${NOME_EVENTO.inicio} ${NOME_EVENTO.destaque}`;
   atualizarEu();
   const h=location.hash.slice(1);
   atual=(["inicio","sugestoes","guia"].includes(h)||infoDia(h))?h:"inicio";
