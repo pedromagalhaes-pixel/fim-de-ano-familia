@@ -209,6 +209,43 @@ dialog h2{font-family:Fraunces,Georgia,serif;color:var(--verde);margin:0 0 .4rem
 dialog p{margin:0 0 1rem;color:var(--cinza)}
 dialog .acoes{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
 
+/* clima e passeios */
+.clima{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:linear-gradient(140deg,#e8f1fb,#f6fafe);border:1px solid #cfe0f3;border-radius:var(--raio);padding:1rem 1.1rem;margin-bottom:1rem}
+.clima.chuva{background:linear-gradient(140deg,#e4e8ee,#f2f4f7);border-color:#c9d1dc}
+.clima .icone{font-size:2.6rem;line-height:1}
+.clima .temp{font-family:Fraunces,Georgia,serif;font-size:1.8rem;color:var(--verde);line-height:1}
+.clima .temp small{font-size:1rem;color:var(--cinza)}
+.clima .desc{flex:1;min-width:180px}
+.clima .desc strong{display:block;font-size:1.05rem}
+.clima .desc span{font-size:.9rem;color:var(--cinza)}
+.clima .fonte{font-size:.78rem;color:var(--cinza);width:100%}
+.selo{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-size:.78rem;font-weight:700;background:var(--verde);color:var(--ouro);margin-left:.3rem;vertical-align:middle}
+.planos{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:760px){.planos{grid-template-columns:1fr 1fr}}
+.plano{border-radius:var(--raio);padding:1rem;border:2px solid var(--linha);background:var(--papel)}
+.plano.destaque{border-color:var(--dourado-claro);box-shadow:0 6px 20px rgba(154,109,28,.15)}
+.plano h4{margin:0 0 .7rem;font-family:Fraunces,Georgia,serif;font-size:1.2rem;color:var(--verde);display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.opcoes{display:grid;gap:.55rem}
+.opcao{display:flex;gap:.7rem;align-items:center;text-align:left;font:inherit;color:var(--tinta);background:#fff;border:1.5px solid var(--linha);border-radius:14px;padding:.65rem .75rem;cursor:pointer;min-height:56px;transition:transform .12s,border-color .15s,box-shadow .15s}
+.opcao:hover{border-color:var(--dourado-claro);box-shadow:0 4px 12px rgba(20,53,42,.08);transform:translateY(-1px)}
+.opcao .n{flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--verde);color:var(--ouro);font-weight:800;display:flex;align-items:center;justify-content:center}
+.opcao .t{flex:1}
+.opcao .t strong{display:block}
+.opcao .t small{color:var(--cinza)}
+.opcao .preco{font-weight:700;color:var(--dourado);font-size:.88rem;white-space:nowrap}
+.outra{margin-top:.8rem;font-size:.92rem;color:var(--cinza)}
+#dlg-atr{max-width:640px;padding:0;overflow:hidden}
+#dlg-atr .topo-atr{background:linear-gradient(140deg,var(--verde),var(--verde-3));color:#fff;padding:1.2rem 1.3rem}
+#dlg-atr .topo-atr h2{color:#fff;margin:0}
+#dlg-atr .topo-atr p{color:#d9e8e1;margin:.3rem 0 0}
+#dlg-atr .miolo{padding:1rem 1.3rem 1.3rem;max-height:65vh;overflow:auto}
+#dlg-atr h3{font-family:Fraunces,Georgia,serif;color:var(--verde);font-size:1.1rem;margin:1.1rem 0 .4rem}
+#dlg-atr ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
+#dlg-atr .lugar a{margin-right:.7rem;font-size:.9rem}
+#dlg-atr .info{background:#f3ecdc;border-radius:12px;padding:.7rem .8rem}
+#dlg-atr .fontes{font-size:.8rem;color:var(--cinza)}
+#dlg-atr .levar{display:grid;grid-template-columns:1fr 100px auto;gap:.4rem;align-items:end;background:#fffaf0;border:2px dashed var(--dourado-claro);border-radius:14px;padding:.8rem;margin-top:1rem}
+#dlg-atr .rodape{display:flex;justify-content:flex-end;padding:.8rem 1.3rem;border-top:1px solid var(--linha)}
 .confete{position:fixed;top:-10px;width:9px;height:14px;z-index:80;pointer-events:none;border-radius:2px;animation:cai 1.6s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes cai{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
 </style>
@@ -240,7 +277,77 @@ dialog .acoes{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
   </form>
 </dialog>
 
+<dialog id="dlg-atr" aria-labelledby="atr-t"><div id="atr-conteudo"></div>
+  <div class="rodape"><button type="button" class="btn" id="atr-fechar">Fechar</button></div></dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ======= passeios pesquisados (consulta em 18/12/2026; preços mudam, confirmar no site oficial) ======= */
+const ATRACOES = {
+  cristo:{ nome:"Cristo Redentor", tipo:"sol", bairro:"Corcovado / Cosme Velho", preco:"Van oficial (Paineiras) R$ 87 · Trem do Corcovado R$ 134 · a pé R$ 60", precoCurto:"a partir de R$ 87",
+    horario:"Todos os dias. Ir cedo: menos fila e céu mais limpo.", site:"https://www.cristoredentoroficial.com.br",
+    dica:"O ingresso já inclui o transporte (van ou trem); não dá para subir de um e descer no outro. Crianças até 6 anos não pagam. Compre com antecedência.",
+    estacionamento:[["Não há estacionamento no Centro de Visitantes Paineiras","Os carros ficam na estrada de acesso, longe e em subida. Melhor ir de aplicativo até as Paineiras."],["Van oficial saindo de Copacabana (Praça do Lido) ou do Largo do Machado","Evita o carro: a van já sai desses bairros."]],
+    restaurantes:[["Bráz Pizzaria","Jardim Botânico","Pizzaria em casarão com vista para o Cristo"],["Prana Cozinha Vegetariana","Cosme Velho","Vegetariano, com terraço de frente para o Corcovado"],["Bistrô da Hípica","Lagoa (Sociedade Hípica)","Casa colonial com vista para as pistas"]],
+    fontes:[["Viaje na Viagem","https://www.viajenaviagem.com/ingressos-para-o-cristo-como-comprar/"],["Fui Ser Viajante (2026)","https://www.fuiserviajante.com/rio-de-janeiro/como-visitar-o-cristo-redentor/"]] },
+  bondinho:{ nome:"Bondinho do Pão de Açúcar", tipo:"sol", bairro:"Urca", preco:"Inteira R$ 205 · promocional para brasileiros R$ 160 · crianças de 3 a 12 e 60+ R$ 102", precoCurto:"a partir de R$ 160",
+    horario:"Todos os dias. Melhor no fim da tarde, para ver a cidade acender.", site:"https://www.bondinho.com.br",
+    dica:"Depois, vale um petisco na mureta da Urca vendo o pôr do sol.",
+    estacionamento:[["Shopping Rio Sul (Rua Lauro Müller, 116, Botafogo)","Indicado pelo site do Bondinho. Quem compra o ingresso no site tem tarifa promocional (confirmar o valor)."],["Botafogo Praia Shopping (Praia de Botafogo, 400)","Outra opção indicada pelo site oficial."],["Na rua, perto da Praia Vermelha","Poucas vagas; não é recomendado."]],
+    restaurantes:[["Bar Urca","R. Cândido Gaffrée, 205, Urca","Desde 1939: bolinho de bacalhau, pastel e a famosa mureta"]],
+    fontes:[["travel.com.br (out/2026)","https://travel.com.br/novidades/bondinho-pao-de-acucar-114-anos/"],["Fui Ser Viajante","https://www.fuiserviajante.com/rio-de-janeiro/bondinho-do-pao-de-acucar-rj"]] },
+  jardim:{ nome:"Jardim Botânico + Parque Lage", tipo:"sol", bairro:"Jardim Botânico", preco:"Jardim Botânico R$ 40 (residentes no Brasil) · Parque Lage grátis", precoCurto:"R$ 40",
+    horario:"Jardim Botânico 8h às 17h; dia 31/12 só até 14h; fechado em 01/01. Parque Lage: área verde aberta (palacete e café em obras até abril de 2027).", site:"https://www.gov.br/jbrj/pt-br/assuntos/visitacao/horarios-e-ingressos",
+    dica:"Passeio com sombra, bom para todas as idades. A bilheteria não aceita Pix nem cartão de crédito: dá para comprar online.", fecha:["2027-01-01"],
+    estacionamento:[["Estacionamento do Jockey Club (R. Jardim Botânico, 1003 ou Praça Santos Dumont, 31)","Indicado pelo próprio Jardim Botânico, com desconto para visitantes."]],
+    restaurantes:[["Couve Flor","R. Pacheco Leão, 724","Bufê; feijoada aos domingos"],["Casa Horto","R. Pacheco Leão, 696","Pátio para almoço; terça a domingo a partir das 12h"],["La Bicyclette","R. Pacheco Leão, 320","Padaria e café de donos franceses"]],
+    fontes:[["Jardim Botânico (gov.br)","https://www.gov.br/jbrj/pt-br/assuntos/visitacao/ingressos"],["Fui Ser Viajante: Parque Lage","https://www.fuiserviajante.com/rio-de-janeiro/parque-lage/"],["Elle: restaurantes do Jardim Botânico","https://elle.com.br/lifestyle/restaurantes-jardim-botanico"]] },
+  arpoador:{ nome:"Praia + pôr do sol no Arpoador", tipo:"sol", bairro:"Ipanema / Arpoador", preco:"Grátis", precoCurto:"grátis",
+    horario:"Praia de manhã; no fim da tarde, a pedra do Arpoador, onde o pessoal aplaude o pôr do sol.", site:"",
+    dica:"Leve guarda-sol, água e protetor. Na pedra, chegue uns 40 minutos antes do pôr do sol.",
+    estacionamento:[["Vaga na rua é muito difícil no verão","Melhor ir de aplicativo ou metrô (estação General Osório)."]],
+    restaurantes:[["Arp Bar","Hotel Arpoador, R. Francisco Otaviano, 177","Refeições o dia todo, de frente para o mar"]],
+    fontes:[["Time Out: Arp Bar","https://www.timeout.com/pt/rio-de-janeiro/restaurantes/arp-bar"]] },
+  santateresa:{ nome:"Santa Teresa + Escadaria Selarón", tipo:"sol", bairro:"Santa Teresa / Lapa", preco:"Bonde de Santa Teresa R$ 20 ida e volta (65+ grátis) · escadaria grátis", precoCurto:"R$ 20 (bonde)",
+    horario:"Bonde sai da Estação Carioca (Centro), em geral das 8h às 17h.", site:"",
+    dica:"Fotos na escadaria colorida, passeio pelas ruas do bairro e almoço em Santa Teresa.",
+    estacionamento:[["Ruas estreitas e em ladeira","Melhor ir de bonde (Estação Carioca) ou de aplicativo."]],
+    restaurantes:[["Bar do Mineiro","R. Paschoal Carlos Magno, 99, Santa Teresa","Desde 1992, famoso pela feijoada"]],
+    fontes:[["Rio Times: tarifa do bonde","https://www.riotimesonline.com/rios-santa-teresa-bonde-operates-with-r20-tourist-tariff/"],["Diário do Rio: horários do bonde","https://diariodorio.com/bondes-de-santa-teresa-ganham-horarios-fixos-no-ramal-silvestre-veja-a-grade-de-viagens/"]] },
+  amanha:{ nome:"Museu do Amanhã + Praça Mauá", tipo:"chuva", bairro:"Centro (Praça Mauá)", preco:"Cerca de R$ 40 inteira / R$ 20 meia (alguns guias citam R$ 50)", precoCurto:"~R$ 40",
+    horario:"10h às 18h (última entrada 17h). Fecha às quartas.", site:"https://museudoamanha.org.br", fechaDow:[3],
+    dica:"Ingresso com dia e hora marcados, vendido online (Sympla). Dá para emendar com o MAR, que fica na mesma praça.",
+    estacionamento:[["O museu não tem estacionamento","O próprio museu sugere evitar o carro. Estacionamentos particulares perto da Rua Acre são caros."],["VLT: Parada Museus, em frente ao museu","Ou metrô até a Estação Uruguaiana e uma caminhada."]],
+    restaurantes:[["Edifício Touring","Ao lado do Museu do Amanhã","Polo gastronômico reaberto em 2026, com vista para a baía"],["Angu do Gomes","Região da Praça Mauá","Tradicional, com preço razoável"],["Casa do Saulo","Praça Mauá","Feijoada de pirarucu com camarão"]],
+    fontes:[["Fui Ser Viajante (2026)","https://www.fuiserviajante.com/rio-de-janeiro/museu-do-amanha/"],["Museu do Amanhã: como chegar","https://museudoamanha.org.br/en/welcome/how-to-get-there"],["Melhores Destinos: Edifício Touring","https://www.melhoresdestinos.com.br/edificio-touring-rj-reabertura.html"]] },
+  mar:{ nome:"MAR (Museu de Arte do Rio)", tipo:"chuva", bairro:"Centro (Praça Mauá)", preco:"R$ 20 inteira / R$ 10 meia · grátis às terças", precoCurto:"R$ 20 (terça grátis)",
+    horario:"11h às 18h (última entrada 17h); de terça a domingo, segundo os guias.", site:"https://museudeartedorio.org.br", fechaDow:[1],
+    dica:"No dia 29/12 (terça) a entrada é grátis. Combina com o Museu do Amanhã na mesma praça.",
+    estacionamento:[["Mesma situação da Praça Mauá","Estacionamentos particulares perto da Rua Acre; melhor ir de VLT (Parada Museus)."]],
+    restaurantes:[["Edifício Touring","Ao lado do Museu do Amanhã","Vários restaurantes num prédio só"],["Angu do Gomes","Região da Praça Mauá","Tradicional"]],
+    fontes:[["Fui Ser Viajante: MAR","https://www.fuiserviajante.com/rio-de-janeiro/museu-de-arte-do-rio/"],["Viaje na Viagem: terça grátis","https://www.viajenaviagem.com/mar-museu-de-arte-do-rio-ingresso-gratuito-terca-feira/"]] },
+  aquario:{ nome:"AquaRio", tipo:"chuva", bairro:"Gamboa (Zona Portuária)", preco:"Cerca de R$ 80 inteira · R$ 60 para moradores do estado do RJ (confirmar no site)", precoCurto:"~R$ 80",
+    horario:"Dias úteis 9h às 17h; sábados, domingos e feriados até 18h.", site:"",
+    dica:"Ótimo para crianças. Fica perto da Praça Mauá: dá para combinar com os museus.",
+    estacionamento:[["Região portuária","Confirme no site do AquaRio; VLT e aplicativo são as opções mais simples."]],
+    restaurantes:[["Edifício Touring","Praça Mauá","Vários restaurantes num prédio só"]],
+    fontes:[["Mala de Aventuras","https://www.maladeaventuras.com/conhecendo-o-aquario-o-aquario-marinho-do-rio-de-janeiro/"],["Diário do Rio","https://www.diariodorio.com/no-dia-16-8-aquario-promove-mais-edicao-da-sessao-azul/"]] },
+  ccbb:{ nome:"CCBB Rio (Centro Cultural Banco do Brasil)", tipo:"chuva", bairro:"Centro (R. Primeiro de Março, 66)", preco:"Grátis", precoCurto:"grátis",
+    horario:"Quarta a segunda, 9h às 20h. Fecha às terças e nos dias 24, 25 e 31/12 e 01/01.", site:"https://www.bb.com.br/cultura", fechaDow:[2], fecha:["2026-12-24","2026-12-25","2026-12-31","2027-01-01"],
+    dica:"Em cartaz: \"Gordon Parks: A América Sou Eu\" (até 08/03/2027) e \"MEME: no Br@sil da memeficação\" (até 01/02/2027).",
+    estacionamento:[["Terminal Menezes Cortes (Centro)","Estacionamento particular indicado por guias."],["Metrô: estação Uruguaiana","Cerca de 5 a 10 minutos a pé."]],
+    restaurantes:[["Confeitaria Colombo","R. Gonçalves Dias, 32, Centro","Café histórico de 1894; seg a sex 9h às 19h, sáb 9h às 17h"]],
+    fontes:[["Diário do Rio: programação de dezembro","https://diariodorio.com/agenda/2026/11/25/ccbb-rio-apresenta-200-obras-de-gordon-parks-homenagem-a-fernando-brant-e-encontro-com-valter-hugo-mae.html"],["Diário do Rio: exposição MEME","https://diariodorio.com/agenda/2026/11/04/ccbb-rio-recebe-primeira-grande-exposicao-sobre-memes-no-brasil-com-entrada-gratuita.html"]] },
+  centrohistorico:{ nome:"Real Gabinete Português de Leitura + Confeitaria Colombo", tipo:"chuva", bairro:"Centro", preco:"Real Gabinete grátis · na Colombo, paga só o que consumir", precoCurto:"grátis + café",
+    horario:"Real Gabinete de segunda a sexta, 10h às 17h. Colombo de segunda a sábado.", site:"", fechaDow:[0,6], fecha:["2027-01-01"],
+    dica:"Uma das bibliotecas mais bonitas do mundo (R. Luís de Camões, 30) e, a poucas quadras, o café colonial da Colombo.",
+    estacionamento:[["Terminal Menezes Cortes (Centro)","Estacionamento particular."],["Metrô: estações Carioca ou Uruguaiana","A pé até os dois lugares."]],
+    restaurantes:[["Confeitaria Colombo","R. Gonçalves Dias, 32, Centro","Café da manhã, almoço e chá da tarde"]],
+    fontes:[["Gazeta SP: Real Gabinete","https://www.gazetasp.com.br/turismo/uma-das-bibliotecas-mais-antigas-do-brasil-surpreende-com-arquitetura/"],["Riotur: Confeitaria Colombo","https://riotur.rio/onde_comer/confeitaria-colombo/"]] }
+};
+const ORDEM_SOL=["cristo","bondinho","jardim","arpoador","santateresa"];
+const ORDEM_CHUVA=["amanha","ccbb","aquario","mar","centrohistorico"];
+</script>
 <script>
 /* ======= configuração ======= */
 const NOME_EVENTO = { inicio: "Fim de Ano", destaque: "da Família do Ricardo" };
@@ -265,6 +372,7 @@ let atual = "inicio";
 let renderPendente = false;
 const abertos = new Set();   // listas de presença abertas
 const promovendo = new Set(); // sugestões com formulário "levar para a programação" aberto
+const novoPendente = {};      // card novo sendo criado (evita criar dois)
 
 /* ======= memória local ======= */
 const ls = {
@@ -407,6 +515,93 @@ async function promover(sugId,dia,hora){
   await salvar("suggestions",s.id,"promoted_activity_id",a.id);
   promovendo.delete(sugId); confete(); irPara(dia);
 }
+
+/* ======= previsão do tempo (Open-Meteo, dados de serviços meteorológicos nacionais) ======= */
+const clima = { dados:{}, ok:false, erro:false };
+const WMO = {0:["Céu limpo","☀️"],1:["Predomínio de sol","🌤️"],2:["Parcialmente nublado","⛅"],3:["Nublado","☁️"],45:["Nevoeiro","🌫️"],48:["Nevoeiro","🌫️"],
+  51:["Garoa fraca","🌦️"],53:["Garoa","🌦️"],55:["Garoa forte","🌧️"],61:["Chuva fraca","🌦️"],63:["Chuva","🌧️"],65:["Chuva forte","🌧️"],
+  80:["Pancadas de chuva","🌦️"],81:["Pancadas de chuva","🌧️"],82:["Pancadas fortes","⛈️"],95:["Trovoadas","⛈️"],96:["Trovoadas","⛈️"],99:["Trovoadas fortes","⛈️"]};
+async function carregarClima(){
+  try{
+    const u="https://api.open-meteo.com/v1/forecast?latitude=-22.91&longitude=-43.20&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=America%2FSao_Paulo&forecast_days=16";
+    const r=await fetch(u); if(!r.ok) throw new Error(r.status); const j=await r.json();
+    j.daily.time.forEach((d,i)=>{ clima.dados[d]={ code:j.daily.weather_code[i], max:j.daily.temperature_2m_max[i], min:j.daily.temperature_2m_min[i],
+      prob:j.daily.precipitation_probability_max[i], mm:j.daily.precipitation_sum[i] }; });
+    clima.ok=true;
+  }catch(e){ clima.erro=true; console.error(e); }
+  pedirRender();
+}
+function condicao(d){
+  const c=clima.dados[d]; if(!c) return null;
+  const chuvoso=[51,53,55,61,63,65,80,81,82,95,96,99].includes(c.code);
+  if((c.prob??0)>=60 || (chuvoso && (c.prob??0)>=45)) return "chuva";
+  if((c.prob??0)>=35 || chuvoso) return "instavel";
+  return "sol";
+}
+function diasAte(d){ const hoje=new Date(); hoje.setHours(0,0,0,0); return Math.round((new Date(d+"T12:00:00-03:00")-hoje)/864e5); }
+function abertoNoDia(id,d){ const a=ATRACOES[id]; const dow=new Date(d+"T12:00:00-03:00").getDay();
+  return !(a.fechaDow||[]).includes(dow) && !(a.fecha||[]).includes(d); }
+function escolher(lista,d){ const i=DIAS.findIndex(x=>x[0]===d); const abertos=lista.filter(id=>abertoNoDia(id,d));
+  const r=[]; for(let k=0;k<abertos.length&&r.length<3;k++) r.push(abertos[(i+k)%abertos.length]); return r; }
+function blocoOpcoes(ids,titulo,destaque,selo){
+  return `<div class="plano ${destaque?"destaque":""}"><h4>${titulo}${selo?`<span class="selo">${selo}</span>`:""}</h4><div class="opcoes">
+    ${ids.map((id,k)=>{ const a=ATRACOES[id]; return `<button type="button" class="opcao" data-atr="${id}"><span class="n">${k+1}</span>
+      <span class="t"><strong>${esc(a.nome)}</strong><small>${esc(a.bairro)}</small></span><span class="preco">${esc(a.precoCurto)}</span></button>`; }).join("")}
+  </div></div>`;
+}
+function renderClima(d){
+  const c=clima.dados[d], cond=condicao(d), dist=diasAte(d);
+  let topo;
+  if(c){ const [txt,ic]=WMO[c.code]||["Previsão","🌡️"];
+    topo=`<div class="clima ${cond==="chuva"?"chuva":""}"><span class="icone" aria-hidden="true">${ic}</span>
+      <div class="temp">${Math.round(c.max)}°<small> / ${Math.round(c.min)}°</small></div>
+      <div class="desc"><strong>${txt}</strong><span>Chance de chuva: ${c.prob??"-"}%${c.mm?` · ${c.mm.toFixed(1)} mm`:""}</span></div>
+      <p class="fonte">Previsão ao vivo (Open-Meteo, com base em modelos de serviços meteorológicos nacionais), atualizada sempre que a página abre.${dist>7?" Faltam mais de 7 dias: previsão de longo prazo, pode mudar bastante.":""}</p></div>`;
+  } else if(clima.erro){ topo=`<div class="clima"><span class="icone" aria-hidden="true">🌡️</span><div class="desc"><strong>Previsão indisponível agora</strong><span>Não foi possível carregar a previsão. Veja as duas opções abaixo.</span></div></div>`; }
+  else if(!clima.ok){ topo=`<div class="clima"><span class="icone" aria-hidden="true">🌡️</span><div class="desc"><strong>Carregando a previsão…</strong></div></div>`; }
+  else { topo=`<div class="clima"><span class="icone" aria-hidden="true">📅</span><div class="desc"><strong>Previsão ainda não disponível</strong><span>A previsão para este dia aparece cerca de 16 dias antes. Por enquanto, veja as opções para sol e para chuva.</span></div></div>`; }
+  const sol=escolher(ORDEM_SOL,d), chuva=escolher(ORDEM_CHUVA,d);
+  const solPrimeiro = cond!=="chuva";
+  const bS=blocoOpcoes(sol,"☀️ Se fizer sol", cond==="sol", cond==="sol"?"Recomendado pelo tempo":cond==="instavel"?"Tempo instável":"");
+  const bC=blocoOpcoes(chuva,"🌧️ Se chover", cond==="chuva", cond==="chuva"?"Recomendado pelo tempo":cond==="instavel"?"Tenha um plano B":"");
+  return `<section aria-labelledby="clima-t"><h3 class="secao" id="clima-t" style="margin-top:.4rem">Tempo e ideias para o dia</h3>${topo}
+    <div class="planos">${solPrimeiro?bS+bC:bC+bS}</div>
+    <p class="outra">Toque numa opção para ver preço, horário, onde estacionar e onde comer. Nenhuma agrada? Proponha outra atividade logo abaixo.</p></section>`;
+}
+function abrirAtracao(id){
+  const a=ATRACOES[id], d=infoDia(atual)?atual:"";
+  const busca=n=>"https://www.instagram.com/explore/search/keyword/?q="+encodeURIComponent(n);
+  const mapa=(n,b)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(`${n}, ${b}, Rio de Janeiro`);
+  const fechado=d && !abertoNoDia(id,d);
+  document.getElementById("atr-conteudo").innerHTML=`
+    <div class="topo-atr"><h2 id="atr-t">${esc(a.nome)}</h2><p>${esc(a.bairro)}${d?` · ${rotuloDia(d)}`:""}</p></div>
+    <div class="miolo">
+      ${fechado?`<p class="erro">Atenção: pelas fontes, este lugar não abre neste dia.</p>`:""}
+      <div class="info"><strong>Quanto custa:</strong> ${esc(a.preco)}<br><strong>Horário:</strong> ${esc(a.horario)}</div>
+      <p>${esc(a.dica)}</p>
+      ${a.site?`<p><a href="${esc(a.site)}" target="_blank" rel="noopener">Site oficial / ingressos</a> · `:"<p>"}<a href="${esc(mapa(a.nome,a.bairro))}" target="_blank" rel="noopener">Ver no mapa</a></p>
+      <h3>Onde estacionar</h3>
+      <ul>${a.estacionamento.map(([n,obs])=>`<li><strong>${esc(n)}</strong><br><span style="color:var(--cinza)">${esc(obs)}</span></li>`).join("")}</ul>
+      <h3>Onde comer por perto</h3>
+      <ul>${a.restaurantes.map(([n,end,obs])=>`<li class="lugar"><strong>${esc(n)}</strong> · ${esc(end)}<br><span style="color:var(--cinza)">${esc(obs)}</span><br>
+        <a href="${esc(busca(n+" Rio"))}" target="_blank" rel="noopener">Buscar no Instagram</a><a href="${esc(mapa(n,end))}" target="_blank" rel="noopener">Mapa</a></li>`).join("")}</ul>
+      <div class="levar">
+        <div><label for="atr-dia" style="font-size:.85rem;font-weight:600;color:var(--cinza)">Dia</label>
+          <select id="atr-dia" style="width:100%">${DIAS.map(([x,sem])=>`<option value="${x}" ${x===d?"selected":""}>${sem} ${dataCurta(x)}</option>`).join("")}</select></div>
+        <div><label for="atr-hora" style="font-size:.85rem;font-weight:600;color:var(--cinza)">Horário</label><input type="text" id="atr-hora" placeholder="Ex.: 10h" style="width:100%"></div>
+        <button type="button" class="btn cheio" data-atr-levar="${id}">Levar para a programação</button>
+      </div>
+      <p class="fontes">Pesquisado em 18/12/2026. Preços e horários mudam: confirme no site oficial antes de ir. Fontes: ${a.fontes.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}. Os perfis de Instagram dos restaurantes não foram confirmados nas fontes, por isso o botão abre a busca do Instagram.</p>
+    </div>`;
+  const dlg=document.getElementById("dlg-atr"); dlg.showModal();
+}
+document.getElementById("atr-fechar").addEventListener("click",()=>document.getElementById("dlg-atr").close());
+document.getElementById("dlg-atr").addEventListener("click", async e=>{
+  const b=e.target.closest("[data-atr-levar]"); if(!b) return;
+  const a=ATRACOES[b.dataset.atrLevar], dia=document.getElementById("atr-dia").value, hora=document.getElementById("atr-hora").value.trim();
+  const r=await inserir("activities",{day:dia,time_text:hora,title:a.nome+" ("+a.bairro+")",link:a.site||""},"Levado para a programação!");
+  if(r){ document.getElementById("dlg-atr").close(); confete(); irPara(dia); }
+});
 
 /* ======= render ======= */
 function editandoAgora(){ const a=document.activeElement; return a && document.getElementById("conteudo").contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName); }
@@ -573,7 +768,9 @@ function renderDia(d){
     <h2 class="titulo">${nome[0].toUpperCase()+nome.slice(1)}, ${dataLonga(d)}${d==="2026-12-31"?" · Réveillon":""}</h2>
     <p class="sub">${ats.length?`${ats.length} ${ats.length===1?"atividade":"atividades"} na programação`:"Nenhuma atividade ainda. Proponha a primeira no card tracejado ou leve uma sugestão para cá."}</p>
     ${!meuNome?`<p class="ajuda">Dica: toque em <strong>Quem é você?</strong> no topo para confirmar presença com um toque. Campos preenchidos ficam trancados; toque no cadeado para editar.</p>`:""}
-    ${sugs.length?`<h3 class="secao" style="margin-top:.4rem">Sugestões para este dia</h3><div class="grade">${sugs.map(cardSugestao).join("")}</div><h3 class="secao">Programação</h3>`:""}
+    ${renderClima(d)}
+    ${sugs.length?`<h3 class="secao">Sugestões da família para este dia</h3><div class="grade">${sugs.map(cardSugestao).join("")}</div>`:""}
+    <h3 class="secao" id="programacao">Programação</h3>
     <div class="grade">${ats.map(cardAtividade).join("")}${cardAtividade({id:"novo"})}</div>
     <section class="resumo" aria-labelledby="res-${d}">
       <h3 id="res-${d}">Resumo de ${nome}, ${dataLonga(d)}</h3>
@@ -616,7 +813,8 @@ function renderInicio(){
 
     <h3 class="secao">Os 9 dias</h3>
     <div class="faixa-dias">${DIAS.map(([d,sem])=>{ const n=state.activities.filter(a=>a.day===d).length;
-      return `<button type="button" class="mini-dia ${d==="2026-12-31"?"reveillon":""}" data-ir-dia="${d}"><span class="sem">${sem}</span><span class="num">${d.slice(8)}</span><span class="qt">${d==="2026-12-31"?"Réveillon · ":""}${n} ${n===1?"atividade":"atividades"}</span></button>`; }).join("")}</div>
+      const cl=clima.dados[d], ic=cl?(WMO[cl.code]||["","🌡️"])[1]:"";
+      return `<button type="button" class="mini-dia ${d==="2026-12-31"?"reveillon":""}" data-ir-dia="${d}"><span class="sem">${sem}${ic?` <span aria-label="${(WMO[cl.code]||[""])[0]}, ${Math.round(cl.max)} graus">${ic} ${Math.round(cl.max)}°</span>`:""}</span><span class="num">${d.slice(8)}</span><span class="qt">${d==="2026-12-31"?"Réveillon · ":""}${n} ${n===1?"atividade":"atividades"}</span></button>`; }).join("")}</div>
 
     <div class="grade" style="margin-top:1rem">
       <section class="cartao" aria-labelledby="meu-t">
@@ -733,6 +931,7 @@ document.getElementById("abas").addEventListener("keydown",e=>{
 const main=document.getElementById("conteudo");
 main.addEventListener("click", async e=>{
   const q=e.target.closest("[data-quem]"); if(q){ await pedirNome(); render(); return; }
+  const at=e.target.closest("[data-atr]"); if(at){ abrirAtracao(at.dataset.atr); return; }
   const ir=e.target.closest("[data-ir-dia]"); if(ir){ irPara(ir.dataset.irDia); return; }
   const cad=e.target.closest("[data-cadeado]");
   if(cad){ const k=cad.dataset.cadeado; unlocked.has(k)?unlocked.delete(k):unlocked.add(k); render();
@@ -794,9 +993,14 @@ main.addEventListener("focusout", async e=>{
   const {t,id,c}=el.dataset; const valor=(c==="name")?el.value.trim().slice(0,80):el.value.trim();
   if(ehNovo(id)){
     if(!valor) return;
+    const card=el.closest(".card"), k=t+":"+id+":"+atual;
+    if(novoPendente[k]){ const r0=await novoPendente[k]; if(r0) { await salvar(t,r0.id,c,valor); renderPendente=true; } return; }
     const dados={[c]:valor}; if(t==="activities") dados.day=atual; else dados.category=id.slice(5);
-    const r=await inserir(t,dados);
-    if(r){ renderPendente=false; render(); main.querySelector(`[data-t="${t}"][data-id="${r.id}"]:not([readonly])`)?.focus(); }
+    novoPendente[k]=inserir(t,dados);
+    const r=await novoPendente[k];
+    if(r){ card?.querySelectorAll(`[data-id="${id}"]`).forEach(x=>x.dataset.id=r.id); }
+    delete novoPendente[k];
+    renderPendente=true; if(!editandoAgora()){ renderPendente=false; render(); }
     return;
   }
   const reg=state[t].find(x=>x.id===id); if(!reg) return;
@@ -812,7 +1016,8 @@ main.addEventListener("focusout", async e=>{
   atualizarEu();
   const h=location.hash.slice(1);
   atual=(["inicio","sugestoes","guia"].includes(h)||infoDia(h))?h:"inicio";
-  renderAbas(); carregar();
+  renderAbas(); carregar(); carregarClima();
+  window.addEventListener("hashchange",()=>{ const x=location.hash.slice(1); if(x!==atual && (["inicio","sugestoes","guia"].includes(x)||infoDia(x))) irPara(x); });
   sb.channel("familia").on("postgres_changes",{event:"*",schema:"public"},agendarRecarga).subscribe();
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) agendarRecarga(); });
 })();
