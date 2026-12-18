@@ -271,7 +271,7 @@ dialog .acoes{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
     <label class="sr" for="inp-nome">Seu nome</label>
     <input type="text" id="inp-nome" autocomplete="given-name" placeholder="Seu nome" style="width:100%">
     <div class="acoes">
-      <button class="btn" value="cancelar" type="submit">Agora não</button>
+      <button class="btn" type="button" onclick="this.closest('dialog').close('cancelar')">Agora não</button>
       <button class="btn cheio" value="ok" type="submit" id="dlg-ok">Salvar</button>
     </div>
   </form>
