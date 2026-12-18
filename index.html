@@ -3,134 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fim de Ano em Família · Rio de Janeiro</title>
-<meta name="description" content="Programação da família de 26/12/2026 a 03/01/2027: atividades, horários e quem vai.">
-<meta property="og:title" content="Fim de Ano em Família">
-<meta property="og:description" content="Proponha atividades, escolha horários e confirme presença. 26/12 a 03/01, Rio de Janeiro.">
+<title>Fim de Ano da Família do Ricardo · Rio de Janeiro</title>
+<meta name="description" content="Programação de 26/12/2026 a 03/01/2027: sugestões, atividades, horários e confirmação de presença.">
+<meta property="og:title" content="Fim de Ano da Família do Ricardo">
+<meta property="og:description" content="Sugira passeios, vote nas ideias e confirme presença. Rio de Janeiro, 26/12 a 03/01.">
+<meta name="theme-color" content="#14352a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --verde:#14352a; --verde-2:#1d4a3b; --dourado:#b8862b; --dourado-claro:#e9c46a;
-  --creme:#fbf6ec; --papel:#fffdf8; --tinta:#1f2421; --cinza:#5b625e; --linha:#e4dccb;
-  --vermelho:#a4302a; --foco:#1a5fb4;
+  --verde:#14352a; --verde-2:#1d4a3b; --verde-3:#2c6b55; --dourado:#9a6d1c; --dourado-claro:#e9c46a; --ouro:#f4d58d;
+  --creme:#fbf6ec; --papel:#fffdf8; --tinta:#1f2421; --cinza:#575e5a; --linha:#e4dccb;
+  --vermelho:#a4302a; --foco:#1a5fb4; --vou:#1f7a4d; --talvez:#a26a00; --nao:#8f2d27;
+  --raio:18px;
 }
 *{box-sizing:border-box}
-html{font-size:17px}
+html{font-size:17px;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.5}
 a{color:var(--verde-2)}
-:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:.6rem 1rem;z-index:100}
 .skip:focus{left:.5rem;top:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Cabeçalho */
-header.topo{position:sticky;top:0;z-index:20;background:var(--verde);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.marca{display:flex;align-items:baseline;gap:.6rem;padding:.8rem 1rem .4rem;max-width:960px;margin:0 auto}
-.marca h1{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:0;letter-spacing:.2px}
+/* ---------- cabeçalho ---------- */
+header.topo{position:sticky;top:0;z-index:20;background:var(--verde);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);overflow:hidden}
+header.topo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.5px 1.5px at 8% 30%,#f4d58d 50%,transparent 51%),radial-gradient(1px 1px at 22% 70%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 41% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 60%,#f4d58d 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 79% 25%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 65%,#f4d58d 50%,transparent 51%);
+  animation:brilho 4s ease-in-out infinite alternate}
+@keyframes brilho{from{opacity:.25}to{opacity:.7}}
+.marca{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.75rem 1rem .35rem;max-width:1040px;margin:0 auto}
+.marca h1{font-family:Fraunces,Georgia,serif;font-size:1.25rem;margin:0;line-height:1.15}
 .marca h1 span{color:var(--dourado-claro)}
-.marca small{color:#cfe0d8;font-size:.85rem}
-nav.dias{max-width:960px;margin:0 auto}
-.abas{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 1rem .8rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.aba{flex:0 0 auto;border:1.5px solid rgba(233,196,106,.45);background:transparent;color:#fff;border-radius:999px;padding:.5rem .9rem;font:inherit;font-size:.95rem;cursor:pointer;display:flex;align-items:center;gap:.45rem;min-height:44px}
+.eu{font:inherit;font-size:.85rem;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(233,196,106,.5);border-radius:999px;padding:.35rem .8rem;cursor:pointer;white-space:nowrap;min-height:40px}
+.eu:hover{background:rgba(255,255,255,.18)}
+nav.dias{position:relative;max-width:1040px;margin:0 auto}
+.abas{display:flex;gap:.4rem;overflow-x:auto;padding:.35rem 1rem .75rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.aba{flex:0 0 auto;border:1.5px solid rgba(233,196,106,.4);background:transparent;color:#fff;border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.92rem;cursor:pointer;display:flex;align-items:center;gap:.45rem;min-height:44px;transition:background .15s,transform .15s}
 .aba:hover{background:rgba(255,255,255,.08)}
+.aba:active{transform:scale(.97)}
 .aba[aria-selected="true"]{background:var(--dourado-claro);color:var(--verde);border-color:var(--dourado-claro);font-weight:700}
-.aba .qtd{background:rgba(255,255,255,.18);border-radius:999px;padding:0 .45rem;font-size:.8rem;min-width:1.4rem;text-align:center}
+.aba .qtd{background:rgba(255,255,255,.18);border-radius:999px;padding:0 .45rem;font-size:.78rem;min-width:1.4rem;text-align:center}
 .aba[aria-selected="true"] .qtd{background:var(--verde);color:#fff}
+.aba.especial{border-style:dashed}
 
-main{max-width:960px;margin:0 auto;padding:1.2rem 1rem 4rem}
-.titulo-dia{font-family:Fraunces,Georgia,serif;font-size:1.7rem;margin:.2rem 0 .2rem;color:var(--verde)}
+main{max-width:1040px;margin:0 auto;padding:1.2rem 1rem 5rem}
+.titulo{font-family:Fraunces,Georgia,serif;font-size:1.75rem;margin:.2rem 0 .2rem;color:var(--verde);line-height:1.2}
 .sub{color:var(--cinza);margin:0 0 1.2rem}
+h3.secao{font-family:Fraunces,Georgia,serif;color:var(--verde);font-size:1.35rem;margin:2rem 0 .8rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .grade{display:grid;gap:1rem;grid-template-columns:1fr}
 @media(min-width:760px){.grade{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grade.tres{grid-template-columns:1fr 1fr 1fr}}
 
-/* Card */
-.card{background:var(--papel);border:1px solid var(--linha);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(20,53,42,.06)}
+/* ---------- início ---------- */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:1.6rem 1.3rem;color:#fff;
+  background:radial-gradient(circle at 85% 10%,rgba(233,196,106,.35),transparent 45%),linear-gradient(140deg,var(--verde) 0%,var(--verde-2) 60%,var(--verde-3) 100%)}
+.hero h2{font-family:Fraunces,Georgia,serif;font-size:1.9rem;margin:0 0 .3rem;line-height:1.15}
+.hero h2 span{color:var(--dourado-claro)}
+.hero p{margin:0;color:#d9e8e1}
+.contagem{display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
+.contagem div{background:rgba(255,255,255,.1);border:1px solid rgba(233,196,106,.35);border-radius:14px;padding:.5rem .8rem;text-align:center;min-width:72px}
+.contagem b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.7rem;color:var(--ouro);line-height:1.1}
+.contagem small{font-size:.78rem;color:#d9e8e1}
+.contagem-titulo{margin-top:1.2rem;font-weight:600;color:var(--ouro);font-size:.95rem}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}
+.numero{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:.8rem;text-align:center}
+.numero b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.8rem;color:var(--verde);line-height:1.1}
+.numero span{font-size:.85rem;color:var(--cinza)}
+.faixa-dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.6rem}
+.mini-dia{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:.7rem .6rem;text-align:center;cursor:pointer;font:inherit;color:var(--tinta);transition:transform .15s,box-shadow .15s}
+.mini-dia:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,53,42,.12)}
+.mini-dia .sem{font-size:.8rem;color:var(--cinza);text-transform:uppercase;letter-spacing:.05em}
+.mini-dia .num{display:block;font-family:Fraunces,Georgia,serif;font-size:1.7rem;color:var(--verde);line-height:1.1}
+.mini-dia .qt{font-size:.8rem;color:var(--dourado)}
+.mini-dia.reveillon{background:linear-gradient(140deg,#fff8e6,#f7e3b0);border-color:var(--dourado-claro)}
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:1rem 1.1rem}
+.lista-simples{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.lista-simples li{display:flex;gap:.7rem;align-items:flex-start}
+.lista-simples .quando{flex:0 0 auto;background:var(--verde);color:var(--ouro);border-radius:10px;padding:.15rem .5rem;font-weight:700;font-size:.85rem;white-space:nowrap}
+.lista-simples button.link{font:inherit;background:none;border:0;padding:0;color:var(--verde-2);text-decoration:underline;cursor:pointer;text-align:left}
+.vazio{color:var(--cinza);font-style:italic}
+
+/* ---------- cards ---------- */
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;box-shadow:0 1px 3px rgba(20,53,42,.06);transition:box-shadow .2s, transform .2s;animation:entra .35s ease both}
+.card:hover{box-shadow:0 8px 24px rgba(20,53,42,.10)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card.novo{border-style:dashed;border-width:2px;border-color:#cdbf9f;background:#fffcf4}
-.foto{position:relative;height:150px;background:linear-gradient(135deg,var(--verde) 0%,var(--verde-2) 55%,#2c6b55 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.foto{position:relative;height:150px;background:linear-gradient(135deg,var(--verde) 0%,var(--verde-2) 55%,var(--verde-3) 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .foto img{width:100%;height:100%;object-fit:cover;display:block}
-.foto svg{width:64px;height:64px;opacity:.9}
+.foto svg{width:60px;height:60px;opacity:.9}
+.foto .hora-badge{position:absolute;left:.7rem;top:.7rem;background:var(--dourado-claro);color:var(--verde);font-weight:800;border-radius:999px;padding:.2rem .7rem;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .foto .acao-foto{position:absolute;right:.6rem;bottom:.6rem;display:flex;gap:.4rem}
 .corpo{padding:1rem}
-.rotulo-novo{font-weight:700;color:var(--dourado);font-size:.9rem;margin:0 0 .6rem;text-transform:uppercase;letter-spacing:.06em}
+.rotulo-novo{font-weight:700;color:var(--dourado);font-size:.85rem;margin:0 0 .6rem;text-transform:uppercase;letter-spacing:.06em}
 
 .campo{margin-bottom:.8rem}
 .campo label,.campo .lbl{display:block;font-size:.85rem;font-weight:600;color:var(--cinza);margin-bottom:.25rem}
 .linha-campo{display:flex;gap:.4rem;align-items:stretch}
 .linha-campo input,.linha-campo select,.linha-campo textarea{flex:1;min-width:0}
-input[type=text],input[type=url],select,textarea{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1.5px solid #cfc6b2;border-radius:10px;background:#fff;color:var(--tinta);min-height:46px}
+input[type=text],input[type=url],select,textarea{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1.5px solid #cfc6b2;border-radius:12px;background:#fff;color:var(--tinta);min-height:46px}
 textarea{resize:vertical;min-height:70px}
-input[readonly],textarea[readonly]{background:#f4efe3;border-color:transparent;color:var(--tinta)}
+input[readonly],textarea[readonly]{background:#f4efe3;border-color:transparent}
 select:disabled{background:#f4efe3;border-color:transparent;color:var(--tinta);opacity:1}
-.valor-link{flex:1;min-width:0;display:flex;align-items:center;padding:.6rem .7rem;background:#f4efe3;border-radius:10px;min-height:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.valor-link{flex:1;min-width:0;display:flex;align-items:center;padding:.6rem .7rem;background:#f4efe3;border-radius:12px;min-height:46px;overflow:hidden;white-space:nowrap}
 .valor-link a{overflow:hidden;text-overflow:ellipsis}
 .campo-hora input{font-weight:700;font-size:1.15rem}
 
-.cadeado{flex:0 0 46px;width:46px;min-height:46px;border:1.5px solid #cfc6b2;background:#fff;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--verde)}
+.cadeado{flex:0 0 46px;width:46px;min-height:46px;border:1.5px solid #cfc6b2;background:#fff;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--verde)}
 .cadeado.fechado{background:var(--verde);border-color:var(--verde);color:var(--dourado-claro)}
 .cadeado svg{width:20px;height:20px}
 .cadeado:disabled{opacity:.45;cursor:default}
 
-.btn{font:inherit;font-size:.95rem;border-radius:10px;padding:.55rem .9rem;border:1.5px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;min-height:44px;font-weight:600}
+.btn{font:inherit;font-size:.95rem;border-radius:12px;padding:.55rem .95rem;border:1.5px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;min-height:44px;font-weight:600;transition:background .15s,transform .1s}
 .btn:hover{background:#eef4f1}
+.btn:active{transform:scale(.97)}
 .btn.cheio{background:var(--verde);color:#fff}
 .btn.cheio:hover{background:var(--verde-2)}
+.btn.ouro{background:var(--dourado-claro);border-color:var(--dourado-claro);color:var(--verde)}
 .btn.perigo{border-color:var(--vermelho);color:var(--vermelho)}
 .btn.perigo:hover{background:#fbeeed}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.pequeno{font-size:.85rem;padding:.35rem .7rem;min-height:38px}
 .btn.claro{background:rgba(255,255,255,.92);border-color:transparent}
 
-.participantes{border-top:1px solid var(--linha);margin-top:.4rem;padding-top:.8rem}
-.participantes h4{margin:0 0 .5rem;font-size:.9rem;color:var(--cinza)}
-.participantes ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
-.rodape-card{display:flex;justify-content:flex-end;gap:.4rem;align-items:center;border-top:1px solid var(--linha);margin-top:.8rem;padding-top:.8rem}
-.lugar-vinculado{background:#f3ecdc;border-radius:10px;padding:.6rem .7rem;font-size:.92rem;margin-top:.4rem}
+/* presença */
+.presenca{border-top:1px solid var(--linha);margin-top:.4rem;padding-top:.9rem}
+.presenca .pergunta{font-weight:700;margin:0 0 .5rem;color:var(--verde)}
+.rsvp{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.rsvp button{font:inherit;font-weight:700;font-size:.95rem;border-radius:12px;border:2px solid var(--linha);background:#fff;padding:.55rem .3rem;cursor:pointer;min-height:48px;transition:transform .1s,background .15s}
+.rsvp button:active{transform:scale(.96)}
+.rsvp .vou[aria-pressed="true"]{background:var(--vou);border-color:var(--vou);color:#fff}
+.rsvp .talvez[aria-pressed="true"]{background:var(--talvez);border-color:var(--talvez);color:#fff}
+.rsvp .nao[aria-pressed="true"]{background:var(--nao);border-color:var(--nao);color:#fff}
+.rsvp .vou{color:var(--vou)} .rsvp .talvez{color:var(--talvez)} .rsvp .nao{color:var(--nao)}
+.placar{display:flex;gap:.4rem;flex-wrap:wrap;margin:.7rem 0 .2rem}
+.pill{border-radius:999px;padding:.15rem .65rem;font-size:.85rem;font-weight:600}
+.pill.vou{background:#e2f2e9;color:var(--vou)} .pill.talvez{background:#fbefd5;color:var(--talvez)} .pill.nao{background:#f8e3e1;color:var(--nao)}
+.nomes{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 0}
+.chip{border-radius:999px;padding:.15rem .6rem;font-size:.85rem;border:1px solid var(--linha);background:#fff}
+.chip.vou{border-color:#b9dcc8} .chip.talvez{border-color:#ecd39a} .chip.nao{border-color:#e7bcb8;text-decoration:line-through;color:var(--cinza)}
+details.lista{margin-top:.7rem;border:1px solid var(--linha);border-radius:14px;background:#fffaf0}
+details.lista summary{cursor:pointer;padding:.6rem .8rem;font-weight:600;color:var(--verde);list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+details.lista summary::-webkit-details-marker{display:none}
+details.lista summary::after{content:"+";font-size:1.2rem;color:var(--dourado)}
+details.lista[open] summary::after{content:"–"}
+details.lista .dentro{padding:0 .8rem .8rem}
+.linha-pessoa{display:grid;grid-template-columns:1fr auto auto;gap:.4rem;margin-bottom:.4rem}
+.linha-pessoa.aberta{grid-template-columns:1fr 112px auto auto}
+.linha-pessoa .st{align-self:center;font-size:.85rem;font-weight:700;padding:0 .4rem}
+.st.vou{color:var(--vou)} .st.talvez{color:var(--talvez)} .st.nao{color:var(--nao)}
+.add-pessoa{display:grid;grid-template-columns:1fr 112px auto;gap:.4rem;margin-top:.5rem}
+@media(max-width:420px){.linha-pessoa.aberta{grid-template-columns:1fr 1fr}.add-pessoa{grid-template-columns:1fr 1fr}.add-pessoa .btn{grid-column:1/-1}}
+
+.reacoes{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.9rem}
+.reacoes button{font:inherit;font-size:.95rem;border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:.25rem .7rem;cursor:pointer;min-height:40px;transition:transform .12s}
+.reacoes button:active{transform:scale(1.15)}
+.reacoes button[aria-pressed="true"]{background:#fff3d6;border-color:var(--dourado-claro)}
+.rodape-card{display:flex;justify-content:flex-end;gap:.4rem;align-items:center;border-top:1px solid var(--linha);margin-top:.9rem;padding-top:.8rem}
+.lugar-vinculado{background:#f3ecdc;border-radius:12px;padding:.6rem .7rem;font-size:.92rem;margin-top:.4rem}
 .lugar-vinculado a{margin-right:.8rem}
 
-/* Resumo */
-.resumo{margin-top:2rem;background:var(--verde);color:#fff;border-radius:16px;padding:1.2rem 1.2rem 1rem}
+/* sugestões */
+.sug{display:flex;flex-direction:column}
+.sug .corpo{flex:1;display:flex;flex-direction:column}
+.sug h4{font-family:Fraunces,Georgia,serif;font-size:1.2rem;margin:0 0 .3rem;color:var(--verde)}
+.sug .desc{margin:0 0 .6rem;color:var(--tinta)}
+.sug .meta{font-size:.85rem;color:var(--cinza);margin:0 0 .8rem}
+.sug .acoes{margin-top:auto;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.voto{font:inherit;font-weight:700;border:2px solid #e7bcb8;background:#fff;color:var(--nao);border-radius:999px;padding:.35rem .9rem;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.35rem;transition:transform .12s}
+.voto:active{transform:scale(1.1)}
+.voto[aria-pressed="true"]{background:var(--nao);color:#fff;border-color:var(--nao)}
+.voto svg{width:18px;height:18px}
+.na-programacao{background:#e2f2e9;color:var(--vou);border-radius:10px;padding:.35rem .7rem;font-size:.88rem;font-weight:600}
+.promover{display:grid;grid-template-columns:1fr 100px auto;gap:.4rem;margin-top:.6rem;width:100%}
+.form-sug{background:linear-gradient(140deg,#fffaf0,#f7ecd3);border:2px dashed var(--dourado-claro)}
+.faixa-sug{display:flex;gap:.7rem;overflow-x:auto;padding-bottom:.4rem}
+.faixa-sug .cartao{flex:0 0 260px}
+.ranking{counter-reset:r}
+.ranking li{counter-increment:r}
+.ranking li::before{content:counter(r);flex:0 0 1.8rem;height:1.8rem;border-radius:50%;background:var(--dourado-claro);color:var(--verde);font-weight:800;display:flex;align-items:center;justify-content:center}
+
+/* resumo */
+.resumo{margin-top:2rem;background:var(--verde);color:#fff;border-radius:var(--raio);padding:1.2rem 1.2rem 1rem}
 .resumo h3{font-family:Fraunces,Georgia,serif;margin:0 0 .8rem;font-size:1.3rem;color:var(--dourado-claro)}
-.resumo ol{margin:0;padding-left:0;list-style:none;display:grid;gap:.7rem}
-.resumo li{background:rgba(255,255,255,.07);border-radius:10px;padding:.6rem .8rem}
+.resumo ol{margin:0;padding:0;list-style:none;display:grid;gap:.7rem}
+.resumo li{background:rgba(255,255,255,.07);border-radius:12px;padding:.6rem .8rem}
 .resumo .h{font-weight:700;color:var(--dourado-claro);margin-right:.4rem}
 .resumo a{color:#fff}
 .resumo .pp{color:#d7e6df;font-size:.92rem}
 .resumo .vazio{color:#cfe0d8}
-.resumo .btn{margin-top:1rem;background:var(--dourado-claro);border-color:var(--dourado-claro);color:var(--verde)}
 
-/* Guia */
-.categoria{margin-bottom:2.2rem}
-.categoria h3{font-family:Fraunces,Georgia,serif;color:var(--verde);font-size:1.35rem;margin:0 0 .8rem;display:flex;align-items:center;gap:.5rem}
-
-.status{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:.5rem 1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+.status{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:.55rem 1.1rem;border-radius:999px;font-size:.92rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
 .status.on{opacity:1}
 .carregando{color:var(--cinza);padding:2rem 0}
 .erro{background:#fbeeed;color:var(--vermelho);padding:1rem;border-radius:12px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ajuda{font-size:.9rem;color:var(--cinza);background:#f3ecdc;border-radius:12px;padding:.7rem .9rem;margin:0 0 1.2rem}
+.ajuda{font-size:.92rem;color:var(--cinza);background:#f3ecdc;border-radius:14px;padding:.7rem .9rem;margin:0 0 1.2rem}
+
+dialog{border:0;border-radius:22px;padding:1.4rem;max-width:420px;width:calc(100% - 2rem);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,53,42,.55)}
+dialog h2{font-family:Fraunces,Georgia,serif;color:var(--verde);margin:0 0 .4rem}
+dialog p{margin:0 0 1rem;color:var(--cinza)}
+dialog .acoes{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
+
+.confete{position:fixed;top:-10px;width:9px;height:14px;z-index:80;pointer-events:none;border-radius:2px;animation:cai 1.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cai{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
 </style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="marca">
-    <h1>Fim de Ano <span>em Família</span></h1>
-    <small>Rio de Janeiro · 26/12 a 03/01</small>
+    <h1 id="nome-evento">Fim de Ano <span>da Família do Ricardo</span></h1>
+    <button class="eu" id="btn-eu" type="button">Quem é você?</button>
   </div>
-  <nav class="dias" aria-label="Dias da programação">
+  <nav class="dias" aria-label="Seções e dias da programação">
     <div class="abas" role="tablist" id="abas"></div>
   </nav>
 </header>
-<main id="conteudo" tabindex="-1">
-  <p class="carregando">Carregando a programação…</p>
-</main>
+<main id="conteudo" tabindex="-1"><p class="carregando">Carregando a programação…</p></main>
 <div class="status" id="status" role="status" aria-live="polite"></div>
+
+<dialog id="dlg-nome" aria-labelledby="dlg-t">
+  <form method="dialog" id="form-nome">
+    <h2 id="dlg-t">Como você se chama?</h2>
+    <p>Seu nome fica salvo neste aparelho para você confirmar presença com um toque.</p>
+    <label class="sr" for="inp-nome">Seu nome</label>
+    <input type="text" id="inp-nome" autocomplete="given-name" placeholder="Seu nome" style="width:100%">
+    <div class="acoes">
+      <button class="btn" value="cancelar" type="submit">Agora não</button>
+      <button class="btn cheio" value="ok" type="submit" id="dlg-ok">Salvar</button>
+    </div>
+  </form>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* ======= configuração ======= */
+const NOME_EVENTO = { inicio: "Fim de Ano", destaque: "da Família do Ricardo" };
 const SUPABASE_URL = "https://rcwzvcgfojprtfakqxil.supabase.co";
 const SUPABASE_KEY = "sb_publishable_I7c-SWrE9w9tCSZrnAdSYQ_Pq2VGbkl";
+const REVEILLON = new Date("2027-01-01T00:00:00-03:00");
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const DIAS = [
@@ -139,384 +255,566 @@ const DIAS = [
   ["2027-01-01","Sex","sexta-feira"],["2027-01-02","Sáb","sábado"],["2027-01-03","Dom","domingo"]
 ];
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-const CATS = [
-  ["estacionamento","Estacionamentos"],["restaurante","Restaurantes"],["turistico","Pontos turísticos"]
-];
+const CATS = [["estacionamento","Estacionamentos"],["restaurante","Restaurantes"],["turistico","Pontos turísticos"]];
+const STATUS = { vou:["Vou","vão","vai"], talvez:["Talvez","talvez","talvez"], nao:["Não vou","não vão","não vai"] };
+const REACOES = [["festa","🎉"],["amei","❤️"],["risada","😂"],["palmas","👏"]];
 
-const state = { activities: [], participants: [], places: [], loaded:false, error:null };
-const unlocked = new Set();          // chaves "tabela:id:campo" destrancadas
-let atual = null;                    // dia "2026-12-26" ou "guia"
+const state = { activities:[], participants:[], places:[], suggestions:[], loaded:false, error:null };
+const unlocked = new Set();
+let atual = "inicio";
 let renderPendente = false;
+const abertos = new Set();   // listas de presença abertas
+const promovendo = new Set(); // sugestões com formulário "levar para a programação" aberto
 
-/* ---------- utilidades ---------- */
+/* ======= memória local ======= */
+const ls = {
+  get(k,d){ try{ const v=localStorage.getItem("fdf_"+k); return v===null?d:JSON.parse(v);}catch{ return d; } },
+  set(k,v){ try{ localStorage.setItem("fdf_"+k, JSON.stringify(v)); }catch{} }
+};
+let meuNome = ls.get("nome","");
+const meusVotos = new Set(ls.get("votos",[]));
+const minhasReacoes = new Set(ls.get("reacoes",[]));
+
+/* ======= utilidades ======= */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function urlSegura(u){
-  u = String(u||"").trim(); if(!u) return "";
-  if(!/^https?:\/\//i.test(u)) u = "https://" + u;
-  try{ const x = new URL(u); return (x.protocol==="http:"||x.protocol==="https:") ? x.href : ""; }catch{ return ""; }
-}
-function instaUrl(v){
-  v = String(v||"").trim(); if(!v) return "";
-  if(/instagram\.com/i.test(v)) return urlSegura(v);
-  const h = v.replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");
-  return h ? "https://instagram.com/" + h : "";
-}
-function instaTexto(v){ v=String(v||"").trim(); if(!v) return ""; if(/instagram\.com/i.test(v)){ const m=v.match(/instagram\.com\/([^/?#]+)/i); return m?"@"+m[1]:v;} return "@"+v.replace(/^@/,""); }
-function mapsUrl(p){
-  if(p.maps) return urlSegura(p.maps);
-  if(!p.name) return "";
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name,p.address,"Rio de Janeiro"].filter(Boolean).join(", "));
-}
-function minutos(t){
-  const m = String(t||"").match(/(\d{1,2})\s*(?:[:hH.]\s*(\d{2})?)?/);
-  if(!m) return null;
-  const h = +m[1], mi = m[2]?+m[2]:0;
-  if(h>23||mi>59) return null;
-  return h*60+mi;
-}
-function dataLonga(d){ const [y,m,dd]=d.split("-").map(Number); return `${dd} de ${MESES[m-1]} de ${y}`; }
+function urlSegura(u){ u=String(u||"").trim(); if(!u) return ""; if(!/^https?:\/\//i.test(u)) u="https://"+u;
+  try{ const x=new URL(u); return (x.protocol==="http:"||x.protocol==="https:")?x.href:""; }catch{ return ""; } }
+function linkTexto(v){ v=String(v||"").trim(); if(v.startsWith("@")) return v; return v.replace(/^https?:\/\/(www\.)?/i,"").replace(/\/$/,""); }
+function linkUrl(v){ v=String(v||"").trim(); if(/^@[A-Za-z0-9._]+$/.test(v)) return "https://instagram.com/"+v.slice(1); return urlSegura(v); }
+function instaUrl(v){ v=String(v||"").trim(); if(!v) return ""; if(/instagram\.com/i.test(v)) return urlSegura(v);
+  const h=v.replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,""); return h?"https://instagram.com/"+h:""; }
+function instaTexto(v){ v=String(v||"").trim(); if(!v) return ""; if(/instagram\.com/i.test(v)){ const m=v.match(/instagram\.com\/([^/?#]+)/i); return m?"@"+m[1]:v; } return "@"+v.replace(/^@/,""); }
+function mapsUrl(p){ if(p.maps) return urlSegura(p.maps); if(!p.name) return "";
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([p.name,p.address,"Rio de Janeiro"].filter(Boolean).join(", ")); }
+function minutos(t){ const m=String(t||"").match(/(\d{1,2})\s*(?:[:hH.]\s*(\d{2})?)?/); if(!m) return null;
+  const h=+m[1], mi=m[2]?+m[2]:0; if(h>23||mi>59) return null; return h*60+mi; }
+function dataLonga(d){ const [y,m,dd]=d.split("-").map(Number); return `${dd} de ${MESES[m-1]}`; }
+function dataCurta(d){ const [,m,dd]=d.split("-"); return `${dd}/${m}`; }
 function infoDia(d){ return DIAS.find(x=>x[0]===d); }
-function avisar(txt){ const s=document.getElementById("status"); s.textContent=txt; s.classList.add("on"); clearTimeout(avisar.t); avisar.t=setTimeout(()=>s.classList.remove("on"),1600); }
-function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : Date.now()+"-"+Math.random().toString(16).slice(2)); }
+function rotuloDia(d){ const i=infoDia(d); return i?`${i[1]} ${dataCurta(d)}`:""; }
+function avisar(txt){ const s=document.getElementById("status"); s.textContent=txt; s.classList.add("on"); clearTimeout(avisar.t); avisar.t=setTimeout(()=>s.classList.remove("on"),1800); }
+function uid(){ return crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2); }
+const mesmoNome=(a,b)=>String(a||"").trim().toLocaleLowerCase("pt-BR")===String(b||"").trim().toLocaleLowerCase("pt-BR");
+function quandoAtividade(a){ const m=minutos(a.time_text); const [y,mo,d]=a.day.split("-").map(Number);
+  return new Date(`${a.day}T${String(Math.floor((m??0)/60)).padStart(2,"0")}:${String((m??0)%60).padStart(2,"0")}:00-03:00`); }
+function confete(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cores=["#e9c46a","#f4d58d","#1f7a4d","#a4302a","#ffffff","#2c6b55"];
+  for(let i=0;i<46;i++){ const c=document.createElement("span"); c.className="confete";
+    c.style.left=Math.random()*100+"vw"; c.style.background=cores[i%cores.length];
+    c.style.animationDelay=(Math.random()*.35)+"s"; c.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c); setTimeout(()=>c.remove(),2200); }
+}
 
-const ICON_FECHADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const ICON_ABERTO  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
-const ICON_ESTRELA = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#e9c46a"><path d="M32 4l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><circle cx="50" cy="48" r="3"/><circle cx="14" cy="50" r="2"/><circle cx="52" cy="12" r="2"/></g></svg>';
-const ICON_CAT = {
+const ICON_FECHADO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const ICON_ABERTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+const ICON_ESTRELA='<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#e9c46a"><path d="M32 4l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><circle cx="50" cy="48" r="3"/><circle cx="14" cy="50" r="2"/><circle cx="52" cy="12" r="2"/></g></svg>';
+const ICON_CORACAO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.4 4.5 6 4.5c2 0 3.4 1 4.2 2.3.4.6 1.2.6 1.6 0C12.6 5.5 14 4.5 16 4.5c3.6 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const ICON_CAT={
   estacionamento:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="8" fill="none" stroke="#e9c46a" stroke-width="4"/><path d="M26 44V20h8a7 7 0 0 1 0 14h-8" fill="none" stroke="#e9c46a" stroke-width="5" stroke-linejoin="round"/></svg>',
   restaurante:'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#e9c46a" stroke-width="4" stroke-linecap="round"><path d="M20 8v18a6 6 0 0 0 12 0V8M26 8v48M44 56V8c-6 4-8 12-8 20h8"/></svg>',
-  turistico:'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#e9c46a" stroke-width="4" stroke-linejoin="round"><path d="M4 54c8-14 14-22 20-22s8 6 12 6 8-18 14-26c4 10 8 24 10 42z"/><circle cx="46" cy="12" r="0"/></svg>'
+  turistico:'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#e9c46a" stroke-width="4" stroke-linejoin="round"><path d="M4 54c8-14 14-22 20-22s8 6 12 6 8-18 14-26c4 10 8 24 10 42z"/></svg>'
 };
 
-/* ---------- dados ---------- */
+/* ======= dados ======= */
 async function carregar(){
-  const [a,p,l] = await Promise.all([
+  const [a,p,l,s] = await Promise.all([
     sb.from("activities").select("*").order("created_at"),
     sb.from("participants").select("*").order("created_at"),
-    sb.from("places").select("*").order("created_at")
+    sb.from("places").select("*").order("created_at"),
+    sb.from("suggestions").select("*").order("created_at")
   ]);
-  const err = a.error||p.error||l.error;
-  if(err){ state.error = err.message; } else {
-    state.activities=a.data; state.participants=p.data; state.places=l.data; state.error=null;
-  }
-  state.loaded = true;
-  pedirRender();
+  const err=a.error||p.error||l.error||s.error;
+  if(err) state.error=err.message;
+  else { state.activities=a.data; state.participants=p.data; state.places=l.data; state.suggestions=s.data; state.error=null; }
+  state.loaded=true; pedirRender();
 }
-let recarregaT;
-function agendarRecarga(){ clearTimeout(recarregaT); recarregaT=setTimeout(carregar,250); }
-
-async function salvar(tabela, id, campo, valor){
-  const { error } = await sb.from(tabela).update({ [campo]: valor }).eq("id", id);
+let recT; function agendarRecarga(){ clearTimeout(recT); recT=setTimeout(carregar,250); }
+async function salvar(t,id,campo,valor){
+  const {error}=await sb.from(t).update({[campo]:valor}).eq("id",id);
   if(error){ avisar("Não foi possível salvar"); console.error(error); return false; }
-  const lista = state[tabela]; const r = lista.find(x=>x.id===id); if(r) r[campo]=valor;
-  avisar("Salvo"); return true;
+  const r=state[t].find(x=>x.id===id); if(r) r[campo]=valor; avisar("Salvo"); return true;
 }
-async function inserir(tabela, dados){
-  const { data, error } = await sb.from(tabela).insert(dados).select().single();
+async function inserir(t,dados,msg="Salvo"){
+  const {data,error}=await sb.from(t).insert(dados).select().single();
   if(error){ avisar("Não foi possível salvar"); console.error(error); return null; }
-  if(!state[tabela].some(x=>x.id===data.id)) state[tabela].push(data);
-  avisar("Salvo"); return data;
+  if(!state[t].some(x=>x.id===data.id)) state[t].push(data); if(msg) avisar(msg); return data;
 }
-async function apagar(tabela, id){
-  const { error } = await sb.from(tabela).delete().eq("id", id);
+async function apagar(t,id,msg="Removido"){
+  const {error}=await sb.from(t).delete().eq("id",id);
   if(error){ avisar("Não foi possível remover"); console.error(error); return false; }
-  state[tabela] = state[tabela].filter(x=>x.id!==id);
-  if(tabela==="activities") state.participants = state.participants.filter(x=>x.activity_id!==id);
-  avisar("Removido"); return true;
+  state[t]=state[t].filter(x=>x.id!==id);
+  if(t==="activities") state.participants=state.participants.filter(x=>x.activity_id!==id);
+  avisar(msg); return true;
 }
 async function enviarFoto(arquivo){
-  let blob = arquivo, ext = (arquivo.name.split(".").pop()||"jpg").toLowerCase();
-  try{
-    const bmp = await createImageBitmap(arquivo);
-    const max = 1600, esc = Math.min(1, max/Math.max(bmp.width,bmp.height));
-    const c = document.createElement("canvas"); c.width=Math.round(bmp.width*esc); c.height=Math.round(bmp.height*esc);
-    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
-    blob = await new Promise(r=>c.toBlob(r,"image/jpeg",0.82)); ext="jpg";
-  }catch(e){ /* envia o original */ }
-  const caminho = `${uid()}.${ext}`;
-  const { error } = await sb.storage.from("fotos").upload(caminho, blob, { contentType: blob.type||"image/jpeg" });
+  let blob=arquivo, ext=(arquivo.name.split(".").pop()||"jpg").toLowerCase();
+  try{ const bmp=await createImageBitmap(arquivo); const max=1600, k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height); blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.82)); ext="jpg"; }catch{}
+  const caminho=`${uid()}.${ext}`;
+  const {error}=await sb.storage.from("fotos").upload(caminho,blob,{contentType:blob.type||"image/jpeg"});
   if(error){ avisar("Não foi possível enviar a foto"); console.error(error); return ""; }
   return sb.storage.from("fotos").getPublicUrl(caminho).data.publicUrl;
 }
 
-/* ---------- render ---------- */
+/* ======= nome (quem é você) ======= */
+function pedirNome(){
+  return new Promise(res=>{
+    const dlg=document.getElementById("dlg-nome"), inp=document.getElementById("inp-nome");
+    inp.value=meuNome; dlg.returnValue="";
+    const fim=()=>{ dlg.removeEventListener("close",fim);
+      if(dlg.returnValue==="ok" && inp.value.trim()){ meuNome=inp.value.trim().slice(0,80); ls.set("nome",meuNome); atualizarEu(); res(meuNome); }
+      else res(meuNome||""); };
+    dlg.addEventListener("close",fim); dlg.showModal(); setTimeout(()=>inp.focus(),50);
+  });
+}
+function atualizarEu(){ document.getElementById("btn-eu").textContent = meuNome?`Olá, ${meuNome} · trocar`:"Quem é você?"; }
+document.getElementById("btn-eu").addEventListener("click", async ()=>{ await pedirNome(); render(); });
+
+/* ======= ações interativas ======= */
+async function marcarPresenca(actId,status){
+  if(!meuNome){ await pedirNome(); if(!meuNome) return; }
+  const minha=state.participants.find(p=>p.activity_id===actId && mesmoNome(p.name,meuNome));
+  if(minha){
+    if(minha.status===status){ if(await apagar("participants",minha.id,"Presença desmarcada")) render(); return; }
+    if(await salvar("participants",minha.id,"status",status)){ if(status==="vou") confete(); render(); }
+  } else {
+    const r=await inserir("participants",{activity_id:actId,name:meuNome,status}, status==="vou"?"Presença confirmada!":"Anotado");
+    if(r){ if(status==="vou") confete(); render(); }
+  }
+}
+async function reagir(actId,emoji){
+  const k=`${actId}:${emoji}`, ja=minhasReacoes.has(k);
+  const {data,error}=await sb.rpc("reagir",{atividade:actId,emoji,delta:ja?-1:1});
+  if(error){ avisar("Não deu certo, tente de novo"); console.error(error); return; }
+  ja?minhasReacoes.delete(k):minhasReacoes.add(k); ls.set("reacoes",[...minhasReacoes]);
+  const a=state.activities.find(x=>x.id===actId); if(a) a.reactions=data; render();
+}
+async function votar(sugId){
+  const ja=meusVotos.has(sugId);
+  const {data,error}=await sb.rpc("votar",{sugestao:sugId,delta:ja?-1:1});
+  if(error){ avisar("Não deu certo, tente de novo"); console.error(error); return; }
+  ja?meusVotos.delete(sugId):meusVotos.add(sugId); ls.set("votos",[...meusVotos]);
+  const s=state.suggestions.find(x=>x.id===sugId); if(s) s.votes=data;
+  if(!ja) avisar("Voto registrado"); render();
+}
+async function promover(sugId,dia,hora){
+  const s=state.suggestions.find(x=>x.id===sugId); if(!s) return;
+  if(!dia){ avisar("Escolha o dia"); return; }
+  const a=await inserir("activities",{day:dia,time_text:hora||"",title:s.title+(s.description?` (${s.description})`:""),link:s.link||""},"Levada para a programação!");
+  if(!a) return;
+  await salvar("suggestions",s.id,"promoted_activity_id",a.id);
+  promovendo.delete(sugId); confete(); irPara(dia);
+}
+
+/* ======= render ======= */
 function editandoAgora(){ const a=document.activeElement; return a && document.getElementById("conteudo").contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName); }
 function pedirRender(){ if(editandoAgora()){ renderPendente=true; return; } render(); }
-document.addEventListener("focusout", ()=>setTimeout(()=>{ if(renderPendente && !editandoAgora()){ renderPendente=false; render(); } },150));
+document.addEventListener("focusout",()=>setTimeout(()=>{ if(renderPendente && !editandoAgora()){ renderPendente=false; render(); } },150));
 
 function renderAbas(){
-  const abas = document.getElementById("abas");
-  const html = DIAS.map(([d,sem])=>{
-    const n = state.activities.filter(a=>a.day===d).length;
-    const [,m,dd] = d.split("-");
-    return `<button class="aba" role="tab" id="tab-${d}" aria-selected="${atual===d}" aria-controls="conteudo" data-ir="${d}">${sem} ${dd}/${m}<span class="qtd" aria-label="${n} atividades">${n}</span></button>`;
-  }).join("") + `<button class="aba" role="tab" id="tab-guia" aria-selected="${atual==="guia"}" aria-controls="conteudo" data-ir="guia">Guia do Rio<span class="qtd" aria-label="${state.places.length} lugares">${state.places.length}</span></button>`;
-  abas.innerHTML = html;
-  const sel = abas.querySelector('[aria-selected="true"]');
-  if(sel) sel.scrollIntoView({block:"nearest",inline:"center"});
+  const abas=document.getElementById("abas");
+  const aba=(id,txt,n,classe="")=>`<button class="aba ${classe}" role="tab" id="tab-${id}" aria-selected="${atual===id}" aria-controls="conteudo" data-ir="${id}">${txt}${n===null?"":`<span class="qtd" aria-label="${n}">${n}</span>`}</button>`;
+  abas.innerHTML = aba("inicio","Início",null)
+    + DIAS.map(([d,sem])=>aba(d,`${sem} ${dataCurta(d)}`,state.activities.filter(a=>a.day===d).length)).join("")
+    + aba("sugestoes","Sugestões",state.suggestions.filter(s=>!s.promoted_activity_id).length,"especial")
+    + aba("guia","Guia do Rio",state.places.length,"especial");
+  abas.querySelector('[aria-selected="true"]')?.scrollIntoView({block:"nearest",inline:"center"});
 }
 
-function chave(t,id,c){ return `${t}:${id}:${c}`; }
-function travado(t,id,c,valor){ return !String(id).startsWith("novo") && String(valor||"").trim()!=="" && !unlocked.has(chave(t,id,c)); }
-function botaoCadeado(t,id,c,valor,rotulo){
-  const vazio = String(valor||"").trim()==="";
-  if(String(id).startsWith("novo") || (vazio && !unlocked.has(chave(t,id,c)))) return `<button type="button" class="cadeado" disabled aria-label="Campo ${rotulo} aberto">${ICON_ABERTO}</button>`;
-  const fechado = travado(t,id,c,valor);
-  return `<button type="button" class="cadeado ${fechado?"fechado":""}" data-cadeado="${chave(t,id,c)}" aria-pressed="${!fechado}" aria-label="${fechado?"Destrancar":"Trancar"} campo ${rotulo}">${fechado?ICON_FECHADO:ICON_ABERTO}</button>`;
+const chave=(t,id,c)=>`${t}:${id}:${c}`;
+const ehNovo=id=>String(id).startsWith("novo");
+function travado(t,id,c,v){ return !ehNovo(id) && String(v||"").trim()!=="" && !unlocked.has(chave(t,id,c)); }
+function botaoCadeado(t,id,c,v,rotulo){
+  const vazio=String(v||"").trim()==="";
+  if(ehNovo(id)||(vazio&&!unlocked.has(chave(t,id,c)))) return `<button type="button" class="cadeado" disabled aria-label="Campo ${rotulo} aberto">${ICON_ABERTO}</button>`;
+  const f=travado(t,id,c,v);
+  return `<button type="button" class="cadeado ${f?"fechado":""}" data-cadeado="${chave(t,id,c)}" aria-pressed="${!f}" aria-label="${f?"Destrancar":"Trancar"} campo ${rotulo}">${f?ICON_FECHADO:ICON_ABERTO}</button>`;
 }
-function campoTexto({t,id,c,valor,rotulo,placeholder="",tipo="text",classe="",area=false,link=null}){
-  const idc = `f-${t}-${id}-${c}-${atual}`;
-  const fechado = travado(t,id,c,valor);
-  let controle;
-  if(fechado && link){
-    controle = `<span class="valor-link" id="${idc}">${link}</span>`;
-  } else if(area){
-    controle = `<textarea id="${idc}" data-t="${t}" data-id="${id}" data-c="${c}" ${fechado?"readonly":""} placeholder="${esc(placeholder)}">${esc(valor)}</textarea>`;
-  } else {
-    controle = `<input id="${idc}" type="${tipo}" data-t="${t}" data-id="${id}" data-c="${c}" value="${esc(valor)}" ${fechado?"readonly":""} placeholder="${esc(placeholder)}" autocomplete="off">`;
-  }
-  return `<div class="campo ${classe}"><label for="${idc}">${rotulo}</label><div class="linha-campo">${controle}${botaoCadeado(t,id,c,valor,rotulo.toLowerCase())}</div></div>`;
+function campoTexto({t,id,c,valor,rotulo,placeholder="",classe="",area=false,link=null}){
+  const idc=`f-${t}-${id}-${c}`; const f=travado(t,id,c,valor); let ctl;
+  if(f&&link) ctl=`<span class="valor-link" id="${idc}">${link}</span>`;
+  else if(area) ctl=`<textarea id="${idc}" data-t="${t}" data-id="${id}" data-c="${c}" ${f?"readonly":""} placeholder="${esc(placeholder)}">${esc(valor)}</textarea>`;
+  else ctl=`<input id="${idc}" type="text" data-t="${t}" data-id="${id}" data-c="${c}" value="${esc(valor)}" ${f?"readonly":""} placeholder="${esc(placeholder)}" autocomplete="off">`;
+  return `<div class="campo ${classe}"><label for="${idc}">${rotulo}</label><div class="linha-campo">${ctl}${botaoCadeado(t,id,c,valor,rotulo.toLowerCase())}</div></div>`;
 }
-function blocoFoto(t,id,url,icone,rotulo){
-  const fechado = travado(t,id,"photo_url",url);
-  const podeTrocar = id!=="novo" && (!url || !fechado);
+function blocoFoto(t,id,url,icone,rotulo,hora=""){
+  const f=travado(t,id,"photo_url",url); const pode=!url||!f;
   return `<div class="foto">${url?`<img src="${esc(url)}" alt="Foto de ${esc(rotulo)}" loading="lazy">`:icone}
+    ${hora?`<span class="hora-badge">${esc(hora)}</span>`:""}
     <div class="acao-foto">
-      ${podeTrocar?`<label class="btn pequeno claro" for="up-${id}">${url?"Trocar foto":"Adicionar foto"}</label><input class="sr" type="file" accept="image/*" id="up-${id}" data-foto-t="${t}" data-foto-id="${id}">`:""}
-      ${url&&id!=="novo"?`<button type="button" class="cadeado ${fechado?"fechado":""}" data-cadeado="${chave(t,id,"photo_url")}" aria-label="${fechado?"Destrancar":"Trancar"} foto">${fechado?ICON_FECHADO:ICON_ABERTO}</button>`:""}
-      ${url&&!fechado&&id!=="novo"?`<button type="button" class="btn pequeno claro" data-remover-foto-t="${t}" data-remover-foto-id="${id}">Remover foto</button>`:""}
+      ${pode?`<label class="btn pequeno claro" for="up-${id}">${url?"Trocar foto":"Adicionar foto"}</label><input class="sr" type="file" accept="image/*" id="up-${id}" data-foto-t="${t}" data-foto-id="${id}">`:""}
+      ${url?`<button type="button" class="cadeado ${f?"fechado":""}" data-cadeado="${chave(t,id,"photo_url")}" aria-label="${f?"Destrancar":"Trancar"} foto">${f?ICON_FECHADO:ICON_ABERTO}</button>`:""}
+      ${url&&!f?`<button type="button" class="btn pequeno claro" data-remover-foto-t="${t}" data-remover-foto-id="${id}">Remover foto</button>`:""}
     </div></div>`;
 }
-
-function ordenarAtividades(lista){
-  return lista.slice().sort((a,b)=>{
-    const ma=minutos(a.time_text), mb=minutos(b.time_text);
-    if(ma===null && mb===null) return a.created_at<b.created_at?-1:1;
-    if(ma===null) return 1; if(mb===null) return -1;
-    return ma-mb || (a.created_at<b.created_at?-1:1);
-  });
+function ordenar(lista){ return lista.slice().sort((a,b)=>{ const ma=minutos(a.time_text), mb=minutos(b.time_text);
+  if(ma===null&&mb===null) return a.created_at<b.created_at?-1:1; if(ma===null) return 1; if(mb===null) return -1;
+  return ma-mb||(a.created_at<b.created_at?-1:1); }); }
+function pessoasDe(actId){ return state.participants.filter(p=>p.activity_id===actId); }
+function placar(ps){
+  const n=s=>ps.filter(p=>p.status===s).length;
+  return `<div class="placar">${["vou","talvez","nao"].map(s=>`<span class="pill ${s}">${n(s)} ${n(s)===1?STATUS[s][2]:STATUS[s][1]}</span>`).join("")}</div>`;
 }
 
 function cardAtividade(a){
-  const id = a.id, novo = id==="novo";
-  const pessoas = novo ? [] : state.participants.filter(p=>p.activity_id===id);
-  const lugar = a.place_id ? state.places.find(p=>p.id===a.place_id) : null;
-  const linkHtml = a.link ? `<a href="${esc(urlSegura(a.link))}" target="_blank" rel="noopener">${esc(a.link)}</a>` : "";
-  const lugarFechado = travado("activities",id,"place_id",a.place_id);
-  const opcoes = `<option value="">Nenhum</option>` + CATS.map(([cat,nome])=>{
-    const ps = state.places.filter(p=>p.category===cat && p.name);
-    return ps.length?`<optgroup label="${nome}">${ps.map(p=>`<option value="${p.id}" ${p.id===a.place_id?"selected":""}>${esc(p.name)}</option>`).join("")}</optgroup>`:"";
-  }).join("");
-  const delKey = chave("activities",id,"_excluir");
-  return `<article class="card ${novo?"novo":""}" aria-label="${novo?"Nova atividade":"Atividade "+esc(a.time_text||"")+" "+esc(a.title||"")}">
-    ${novo?"":blocoFoto("activities",id,a.photo_url,ICON_ESTRELA,a.title||"atividade")}
+  const id=a.id, novo=ehNovo(id);
+  if(novo) return `<article class="card novo" aria-label="Nova atividade"><div class="corpo">
+      <p class="rotulo-novo">Propor nova atividade</p>
+      ${campoTexto({t:"activities",id,c:"time_text",valor:"",rotulo:"Horário",placeholder:"Ex.: 12h",classe:"campo-hora"})}
+      ${campoTexto({t:"activities",id,c:"title",valor:"",rotulo:"Atividade",placeholder:"Ex.: Previsão de chegada de Shai e Matan na casa do Ricardo e Márcia",area:true})}
+      ${campoTexto({t:"activities",id,c:"link",valor:"",rotulo:"Instagram ou site da atividade",placeholder:"@perfil ou www.site.com.br"})}
+    </div></article>`;
+  const ps=pessoasDe(id), minha=meuNome?ps.find(p=>mesmoNome(p.name,meuNome)):null;
+  const lugar=a.place_id?state.places.find(p=>p.id===a.place_id):null;
+  const linkHtml=a.link?`<a href="${esc(linkUrl(a.link))}" target="_blank" rel="noopener">${esc(linkTexto(a.link))}</a>`:"";
+  const lugarF=travado("activities",id,"place_id",a.place_id);
+  const opcoes=`<option value="">Nenhum</option>`+CATS.map(([cat,nome])=>{ const pl=state.places.filter(p=>p.category===cat&&p.name);
+    return pl.length?`<optgroup label="${nome}">${pl.map(p=>`<option value="${p.id}" ${p.id===a.place_id?"selected":""}>${esc(p.name)}</option>`).join("")}</optgroup>`:""; }).join("");
+  const delK=chave("activities",id,"_excluir"), delAberto=unlocked.has(delK);
+  const r=a.reactions||{};
+  return `<article class="card" aria-label="Atividade ${esc(a.time_text||"")} ${esc(a.title||"")}">
+    ${blocoFoto("activities",id,a.photo_url,ICON_ESTRELA,a.title||"atividade",a.time_text)}
     <div class="corpo">
-      ${novo?`<p class="rotulo-novo">Nova atividade</p>`:""}
       ${campoTexto({t:"activities",id,c:"time_text",valor:a.time_text,rotulo:"Horário",placeholder:"Ex.: 12h",classe:"campo-hora"})}
-      ${campoTexto({t:"activities",id,c:"title",valor:a.title,rotulo:"Atividade",placeholder:"Ex.: Previsão de chegada de Shai e Matan na casa do Ricardo e Márcia",area:true})}
+      ${campoTexto({t:"activities",id,c:"title",valor:a.title,rotulo:"Atividade",placeholder:"O que vamos fazer?",area:true})}
       ${campoTexto({t:"activities",id,c:"link",valor:a.link,rotulo:"Instagram ou site da atividade",placeholder:"@perfil ou www.site.com.br",link:linkHtml})}
-      ${novo?"":`<div class="campo"><label for="pl-${id}">Lugar do Guia do Rio (opcional)</label><div class="linha-campo">
-        <select id="pl-${id}" data-t="activities" data-id="${id}" data-c="place_id" ${lugarFechado?"disabled":""}>${opcoes}</select>
+      <div class="campo"><label for="pl-${id}">Lugar do Guia do Rio (opcional)</label><div class="linha-campo">
+        <select id="pl-${id}" data-t="activities" data-id="${id}" data-c="place_id" ${lugarF?"disabled":""}>${opcoes}</select>
         ${botaoCadeado("activities",id,"place_id",a.place_id,"lugar do guia")}</div>
         ${lugar?`<div class="lugar-vinculado"><strong>${esc(lugar.name)}</strong>${lugar.address?" · "+esc(lugar.address):""}<br>
           ${lugar.instagram?`<a href="${esc(instaUrl(lugar.instagram))}" target="_blank" rel="noopener">${esc(instaTexto(lugar.instagram))}</a>`:""}
           ${lugar.site?`<a href="${esc(urlSegura(lugar.site))}" target="_blank" rel="noopener">Site</a>`:""}
           ${mapsUrl(lugar)?`<a href="${esc(mapsUrl(lugar))}" target="_blank" rel="noopener">Ver no mapa</a>`:""}</div>`:""}
-      </div>`}
-      ${novo?"":`<div class="participantes"><h4 id="pp-${id}">Participantes (${pessoas.length})</h4><ul aria-labelledby="pp-${id}">
-        ${pessoas.map(p=>{
-          const fechado = !unlocked.has(chave("participants",p.id,"name"));
-          return `<li><div class="linha-campo">
-            <input type="text" aria-label="Participante" value="${esc(p.name)}" ${fechado?"readonly":""} data-t="participants" data-id="${p.id}" data-c="name">
-            <button type="button" class="cadeado ${fechado?"fechado":""}" data-cadeado="${chave("participants",p.id,"name")}" aria-label="${fechado?"Destrancar":"Trancar"} nome ${esc(p.name)}">${fechado?ICON_FECHADO:ICON_ABERTO}</button>
-            ${fechado?"":`<button type="button" class="btn perigo pequeno" data-remover-pessoa="${p.id}" aria-label="Remover ${esc(p.name)}">Remover</button>`}
-          </div></li>`;}).join("")}
-        <li><div class="linha-campo"><input type="text" aria-label="Novo participante" placeholder="Seu nome" data-novo-participante="${id}" autocomplete="given-name">
-          <button type="button" class="btn cheio pequeno" data-add-pessoa="${id}">Incluir</button></div></li>
-      </ul></div>
+      </div>
+
+      <div class="presenca">
+        <p class="pergunta">${meuNome?`${esc(meuNome)}, você vai?`:"Você vai?"}</p>
+        <div class="rsvp" role="group" aria-label="Confirmar presença">
+          ${["vou","talvez","nao"].map(s=>`<button type="button" class="${s}" data-rsvp="${s}" data-act="${id}" aria-pressed="${minha?.status===s}">${STATUS[s][0]}</button>`).join("")}
+        </div>
+        ${placar(ps)}
+        <div class="nomes">${ps.filter(p=>p.status!=="nao").concat(ps.filter(p=>p.status==="nao")).map(p=>`<span class="chip ${p.status}" title="${STATUS[p.status][0]}">${esc(p.name)}${p.status==="talvez"?" (talvez)":""}</span>`).join("")}</div>
+        <details class="lista" data-lista="${id}" ${abertos.has(id)?"open":""}>
+          <summary>Lista de presença (${ps.length}) · incluir outra pessoa</summary>
+          <div class="dentro">
+            ${ps.map(p=>{ const f=!unlocked.has(chave("participants",p.id,"name"));
+              return `<div class="linha-pessoa ${f?"":"aberta"}">
+                <input type="text" aria-label="Participante" value="${esc(p.name)}" ${f?"readonly":""} data-t="participants" data-id="${p.id}" data-c="name">
+                ${f?`<span class="st ${p.status}">${STATUS[p.status][0]}</span>`:`<select aria-label="Presença de ${esc(p.name)}" data-status-pessoa="${p.id}">${["vou","talvez","nao"].map(s=>`<option value="${s}" ${p.status===s?"selected":""}>${STATUS[s][0]}</option>`).join("")}</select>`}
+                <button type="button" class="cadeado ${f?"fechado":""}" data-cadeado="${chave("participants",p.id,"name")}" aria-label="${f?"Destrancar":"Trancar"} ${esc(p.name)}">${f?ICON_FECHADO:ICON_ABERTO}</button>
+                ${f?"":`<button type="button" class="btn perigo pequeno" data-remover-pessoa="${p.id}" aria-label="Remover ${esc(p.name)}">Remover</button>`}
+              </div>`; }).join("")}
+            <div class="add-pessoa">
+              <input type="text" aria-label="Nome do novo participante" placeholder="Nome" data-novo-participante="${id}">
+              <select aria-label="Presença do novo participante" data-novo-status="${id}"><option value="vou">Vou</option><option value="talvez">Talvez</option><option value="nao">Não vou</option></select>
+              <button type="button" class="btn cheio pequeno" data-add-pessoa="${id}">Incluir</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="reacoes" role="group" aria-label="Reações">
+        ${REACOES.map(([k,e])=>`<button type="button" data-reagir="${k}" data-act="${id}" aria-pressed="${minhasReacoes.has(id+":"+k)}" aria-label="Reagir com ${e}, ${r[k]||0}">${e} ${r[k]||0}</button>`).join("")}
+      </div>
       <div class="rodape-card">
-        <button type="button" class="cadeado ${unlocked.has(delKey)?"":"fechado"}" data-cadeado="${delKey}" aria-label="${unlocked.has(delKey)?"Trancar":"Destrancar"} exclusão da atividade">${unlocked.has(delKey)?ICON_ABERTO:ICON_FECHADO}</button>
-        <button type="button" class="btn perigo pequeno" data-excluir="${id}" ${unlocked.has(delKey)?"":"disabled"}>Excluir atividade</button>
-      </div>`}
+        <button type="button" class="cadeado ${delAberto?"":"fechado"}" data-cadeado="${delK}" aria-label="${delAberto?"Trancar":"Destrancar"} exclusão da atividade">${delAberto?ICON_ABERTO:ICON_FECHADO}</button>
+        <button type="button" class="btn perigo pequeno" data-excluir="${id}" ${delAberto?"":"disabled"}>Excluir atividade</button>
+      </div>
     </div></article>`;
 }
 
+function formPromover(s){
+  const dias=DIAS.map(([d,sem])=>`<option value="${d}" ${s.suggested_day===d?"selected":""}>${sem} ${dataCurta(d)}</option>`).join("");
+  return `<div class="promover"><label class="sr" for="pd-${s.id}">Dia</label><select id="pd-${s.id}" data-prom-dia="${s.id}">${s.suggested_day?"":`<option value="">Dia…</option>`}${dias}</select>
+    <label class="sr" for="ph-${s.id}">Horário</label><input id="ph-${s.id}" type="text" placeholder="Hora" data-prom-hora="${s.id}">
+    <button type="button" class="btn cheio pequeno" data-prom-ok="${s.id}">Confirmar</button></div>`;
+}
+function cardSugestao(s){
+  const ativ=s.promoted_activity_id?state.activities.find(a=>a.id===s.promoted_activity_id):null;
+  const delK=chave("suggestions",s.id,"_excluir"), del=unlocked.has(delK);
+  return `<article class="card sug" aria-label="Sugestão ${esc(s.title)}"><div class="corpo">
+    <h4>${esc(s.title)}</h4>
+    ${s.description?`<p class="desc">${esc(s.description)}</p>`:""}
+    <p class="meta">${s.author?`Sugerido por ${esc(s.author)}`:""}${s.suggested_day?` · para ${rotuloDia(s.suggested_day)}`:""}
+      ${s.link?` · <a href="${esc(linkUrl(s.link))}" target="_blank" rel="noopener">${esc(linkTexto(s.link))}</a>`:""}</p>
+    <div class="acoes">
+      <button type="button" class="voto" data-votar="${s.id}" aria-pressed="${meusVotos.has(s.id)}" aria-label="${meusVotos.has(s.id)?"Tirar voto":"Votar"}, ${s.votes} votos">${ICON_CORACAO} ${s.votes}</button>
+      ${ativ?`<button type="button" class="na-programacao" style="border:0;cursor:pointer" data-ir-dia="${ativ.day}">Na programação: ${rotuloDia(ativ.day)}${ativ.time_text?" às "+esc(ativ.time_text):""}</button>`
+        :`<button type="button" class="btn ouro pequeno" data-prom-abrir="${s.id}" aria-expanded="${promovendo.has(s.id)}">Levar para a programação</button>`}
+      <span style="flex:1"></span>
+      <button type="button" class="cadeado ${del?"":"fechado"}" style="flex-basis:40px;width:40px;min-height:40px" data-cadeado="${delK}" aria-label="${del?"Trancar":"Destrancar"} exclusão da sugestão">${del?ICON_ABERTO:ICON_FECHADO}</button>
+      ${del?`<button type="button" class="btn perigo pequeno" data-excluir-sug="${s.id}">Excluir</button>`:""}
+      ${!ativ&&promovendo.has(s.id)?formPromover(s):""}
+    </div></div></article>`;
+}
+
 function textoResumo(d){
-  const [,,nome] = infoDia(d);
-  const ats = ordenarAtividades(state.activities.filter(a=>a.day===d && String(a.time_text||"").trim()));
-  let t = `Programação de ${nome}, ${dataLonga(d)}\n`;
-  if(!ats.length) return t + "(nenhuma atividade com horário ainda)";
-  for(const a of ats){
-    const ps = state.participants.filter(p=>p.activity_id===a.id).map(p=>p.name);
-    t += `\n- ${a.time_text} · ${a.title||"(sem descrição)"}${a.link?" · "+a.link:""}`;
-    t += `\n  Participantes: ${ps.length?ps.join(", ")+` (${ps.length} ${ps.length===1?"pessoa":"pessoas"})`:"ninguém confirmou ainda"}`;
-  }
-  return t;
+  const [,,nome]=infoDia(d);
+  const ats=ordenar(state.activities.filter(a=>a.day===d&&String(a.time_text||"").trim()));
+  let t=`*${NOME_EVENTO.inicio} ${NOME_EVENTO.destaque}*\nProgramação de ${nome}, ${dataLonga(d)}\n`;
+  if(!ats.length) return t+"(nenhuma atividade com horário ainda)";
+  for(const a of ats){ const ps=pessoasDe(a.id); const g=s=>ps.filter(p=>p.status===s).map(p=>p.name);
+    t+=`\n${a.time_text} · ${a.title||"(sem descrição)"}${a.link?" · "+linkUrl(a.link):""}`;
+    t+=`\n  Vão (${g("vou").length}): ${g("vou").join(", ")||"-"}`;
+    if(g("talvez").length) t+=`\n  Talvez (${g("talvez").length}): ${g("talvez").join(", ")}`;
+    if(g("nao").length) t+=`\n  Não vão (${g("nao").length}): ${g("nao").join(", ")}`;
+    t+="\n"; }
+  return t+`\nConfirme sua presença: ${location.origin+location.pathname}#${d}`;
 }
 
 function renderDia(d){
-  const [,,nome] = infoDia(d);
-  const ats = ordenarAtividades(state.activities.filter(a=>a.day===d));
-  const comHora = ats.filter(a=>String(a.time_text||"").trim());
-  const main = document.getElementById("conteudo");
-  main.innerHTML = `
-    <h2 class="titulo-dia">${nome[0].toUpperCase()+nome.slice(1)}, ${dataLonga(d)}</h2>
-    <p class="sub">${ats.length? `${ats.length} ${ats.length===1?"atividade":"atividades"}` : "Nenhuma atividade ainda. Que tal propor a primeira?"}</p>
-    ${state.activities.length===0?`<p class="ajuda">Como funciona: preencha o horário e a atividade no card tracejado. Um novo card aparece logo abaixo. Para confirmar presença, escreva seu nome e toque em Incluir. Campos preenchidos ficam trancados; toque no cadeado para editar.</p>`:""}
-    <div class="grade">${ats.map(cardAtividade).join("")}${cardAtividade({id:"novo",day:d,time_text:"",title:"",link:""})}</div>
+  const [,,nome]=infoDia(d);
+  const ats=ordenar(state.activities.filter(a=>a.day===d));
+  const comHora=ats.filter(a=>String(a.time_text||"").trim());
+  const sugs=state.suggestions.filter(s=>s.suggested_day===d&&!s.promoted_activity_id);
+  document.getElementById("conteudo").innerHTML=`
+    <h2 class="titulo">${nome[0].toUpperCase()+nome.slice(1)}, ${dataLonga(d)}${d==="2026-12-31"?" · Réveillon":""}</h2>
+    <p class="sub">${ats.length?`${ats.length} ${ats.length===1?"atividade":"atividades"} na programação`:"Nenhuma atividade ainda. Proponha a primeira no card tracejado ou leve uma sugestão para cá."}</p>
+    ${!meuNome?`<p class="ajuda">Dica: toque em <strong>Quem é você?</strong> no topo para confirmar presença com um toque. Campos preenchidos ficam trancados; toque no cadeado para editar.</p>`:""}
+    ${sugs.length?`<h3 class="secao" style="margin-top:.4rem">Sugestões para este dia</h3><div class="grade">${sugs.map(cardSugestao).join("")}</div><h3 class="secao">Programação</h3>`:""}
+    <div class="grade">${ats.map(cardAtividade).join("")}${cardAtividade({id:"novo"})}</div>
     <section class="resumo" aria-labelledby="res-${d}">
       <h3 id="res-${d}">Resumo de ${nome}, ${dataLonga(d)}</h3>
-      ${comHora.length?`<ol>${comHora.map(a=>{
-        const ps = state.participants.filter(p=>p.activity_id===a.id).map(p=>p.name);
+      ${comHora.length?`<ol>${comHora.map(a=>{ const ps=pessoasDe(a.id); const g=s=>ps.filter(p=>p.status===s).map(p=>p.name);
         return `<li><span class="h">${esc(a.time_text)}</span>${esc(a.title||"(sem descrição)")}
-          ${a.link?` · <a href="${esc(urlSegura(a.link))}" target="_blank" rel="noopener">${esc(a.link)}</a>`:""}
-          <div class="pp">Participantes: ${ps.length?esc(ps.join(", "))+` (${ps.length} ${ps.length===1?"pessoa":"pessoas"})`:"ninguém confirmou ainda"}</div></li>`;}).join("")}</ol>`
+          ${a.link?` · <a href="${esc(linkUrl(a.link))}" target="_blank" rel="noopener">${esc(linkTexto(a.link))}</a>`:""}
+          <div class="pp">Vão (${g("vou").length}): ${esc(g("vou").join(", ")||"ninguém ainda")}</div>
+          ${g("talvez").length?`<div class="pp">Talvez (${g("talvez").length}): ${esc(g("talvez").join(", "))}</div>`:""}
+          ${g("nao").length?`<div class="pp">Não vão (${g("nao").length}): ${esc(g("nao").join(", "))}</div>`:""}</li>`; }).join("")}</ol>`
         :`<p class="vazio">As atividades com horário aparecem aqui.</p>`}
-      <button type="button" class="btn" data-copiar="${d}">Copiar resumo para o WhatsApp</button>
+      <button type="button" class="btn ouro" style="margin-top:1rem" data-copiar="${d}">Copiar resumo para o WhatsApp</button>
     </section>`;
 }
 
+function renderInicio(){
+  const totalConf=state.participants.filter(p=>p.status==="vou").length;
+  const agora=new Date();
+  const prox=state.activities.filter(a=>String(a.time_text||"").trim()&&quandoAtividade(a)>=agora)
+    .sort((a,b)=>quandoAtividade(a)-quandoAtividade(b)).slice(0,5);
+  const meu=meuNome?state.participants.filter(p=>mesmoNome(p.name,meuNome)&&p.status!=="nao")
+    .map(p=>({p,a:state.activities.find(a=>a.id===p.activity_id)})).filter(x=>x.a)
+    .sort((x,y)=>quandoAtividade(x.a)-quandoAtividade(y.a)):[];
+  const top=state.suggestions.filter(s=>!s.promoted_activity_id).sort((a,b)=>b.votes-a.votes||(a.created_at<b.created_at?-1:1)).slice(0,5);
+  document.getElementById("conteudo").innerHTML=`
+    <section class="hero" aria-labelledby="hero-t">
+      <h2 id="hero-t">${esc(NOME_EVENTO.inicio)} <span>${esc(NOME_EVENTO.destaque)}</span></h2>
+      <p>Rio de Janeiro · 26 de dezembro a 3 de janeiro</p>
+      <p class="contagem-titulo" id="cont-t">Faltam para o Réveillon</p>
+      <div class="contagem" id="contagem" aria-labelledby="cont-t" role="timer"></div>
+      <div style="margin-top:1.2rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        <button type="button" class="btn ouro" data-ir-dia="sugestoes">Ver e votar nas sugestões</button>
+        ${meuNome?"":`<button type="button" class="btn claro" data-quem>Quem é você?</button>`}
+      </div>
+    </section>
+    <div class="numeros">
+      <div class="numero"><b>${state.activities.length}</b><span>atividades</span></div>
+      <div class="numero"><b>${totalConf}</b><span>confirmações</span></div>
+      <div class="numero"><b>${state.suggestions.length}</b><span>sugestões</span></div>
+    </div>
+
+    <h3 class="secao">Os 9 dias</h3>
+    <div class="faixa-dias">${DIAS.map(([d,sem])=>{ const n=state.activities.filter(a=>a.day===d).length;
+      return `<button type="button" class="mini-dia ${d==="2026-12-31"?"reveillon":""}" data-ir-dia="${d}"><span class="sem">${sem}</span><span class="num">${d.slice(8)}</span><span class="qt">${d==="2026-12-31"?"Réveillon · ":""}${n} ${n===1?"atividade":"atividades"}</span></button>`; }).join("")}</div>
+
+    <div class="grade" style="margin-top:1rem">
+      <section class="cartao" aria-labelledby="meu-t">
+        <h3 class="secao" id="meu-t" style="margin-top:0">${meuNome?`Roteiro de ${esc(meuNome)}`:"Seu roteiro"}</h3>
+        ${!meuNome?`<p class="vazio">Diga quem você é para ver aqui as atividades que confirmou.</p><button type="button" class="btn cheio" data-quem>Quem é você?</button>`
+          :meu.length?`<ul class="lista-simples">${meu.map(({p,a})=>`<li><span class="quando">${rotuloDia(a.day)} ${esc(a.time_text||"")}</span><button type="button" class="link" data-ir-dia="${a.day}">${esc(a.title||"(sem descrição)")}</button>${p.status==="talvez"?` <span class="pill talvez">talvez</span>`:""}</li>`).join("")}</ul>`
+          :`<p class="vazio">Você ainda não confirmou presença em nenhuma atividade.</p>`}
+      </section>
+      <section class="cartao" aria-labelledby="prox-t">
+        <h3 class="secao" id="prox-t" style="margin-top:0">Próximas atividades</h3>
+        ${prox.length?`<ul class="lista-simples">${prox.map(a=>`<li><span class="quando">${rotuloDia(a.day)} ${esc(a.time_text)}</span><button type="button" class="link" data-ir-dia="${a.day}">${esc(a.title||"(sem descrição)")}</button> <span class="pill vou">${pessoasDe(a.id).filter(p=>p.status==="vou").length}</span></li>`).join("")}</ul>`
+          :`<p class="vazio">Ainda não há atividades com horário. Que tal propor uma?</p>`}
+      </section>
+    </div>
+
+    <h3 class="secao">Sugestões mais votadas <button type="button" class="btn pequeno" data-ir-dia="sugestoes">Ver todas</button></h3>
+    <section class="cartao">${top.length?`<ol class="lista-simples ranking">${top.map(s=>`<li><div style="flex:1"><strong>${esc(s.title)}</strong>${s.suggested_day?` <span class="pill talvez">${rotuloDia(s.suggested_day)}</span>`:""}</div>
+      <button type="button" class="voto" data-votar="${s.id}" aria-pressed="${meusVotos.has(s.id)}" aria-label="${meusVotos.has(s.id)?"Tirar voto":"Votar"} em ${esc(s.title)}, ${s.votes} votos">${ICON_CORACAO} ${s.votes}</button></li>`).join("")}</ol>`
+      :`<p class="vazio">Nenhuma sugestão pendente.</p>`}</section>`;
+  tique();
+}
+
+function renderSugestoes(){
+  const pend=state.suggestions.filter(s=>!s.promoted_activity_id).sort((a,b)=>b.votes-a.votes||(a.created_at<b.created_at?-1:1));
+  const feitas=state.suggestions.filter(s=>s.promoted_activity_id);
+  const dias=DIAS.map(([d,sem])=>`<option value="${d}">${sem} ${dataCurta(d)}</option>`).join("");
+  document.getElementById("conteudo").innerHTML=`
+    <h2 class="titulo">Sugestões</h2>
+    <p class="sub">Dê ideias, vote com o coração nas que você curte e leve as favoritas para a programação.</p>
+    <section class="cartao form-sug" aria-labelledby="ns-t">
+      <h3 class="secao" id="ns-t" style="margin-top:0">Nova sugestão</h3>
+      <form id="form-sug">
+        <div class="campo"><label for="ns-titulo">O que você sugere?</label><input type="text" id="ns-titulo" required maxlength="200" placeholder="Ex.: Almoço na Confeitaria Colombo"></div>
+        <div class="campo"><label for="ns-desc">Detalhes (opcional)</label><textarea id="ns-desc" placeholder="Por que vale a pena, quanto custa, se precisa reservar…"></textarea></div>
+        <div class="grade">
+          <div class="campo"><label for="ns-link">Instagram ou site (opcional)</label><input type="text" id="ns-link" placeholder="@perfil ou www.site.com.br"></div>
+          <div class="campo"><label for="ns-dia">Para qual dia? (opcional)</label><select id="ns-dia"><option value="">Qualquer dia</option>${dias}</select></div>
+        </div>
+        <div class="campo"><label for="ns-autor">Seu nome</label><input type="text" id="ns-autor" value="${esc(meuNome)}" placeholder="Seu nome"></div>
+        <button type="submit" class="btn cheio">Enviar sugestão</button>
+      </form>
+    </section>
+    <h3 class="secao">Ideias da família (${pend.length})</h3>
+    <div class="grade tres">${pend.map(cardSugestao).join("")||`<p class="vazio">Nenhuma sugestão pendente.</p>`}</div>
+    ${feitas.length?`<h3 class="secao">Já estão na programação (${feitas.length})</h3><div class="grade tres">${feitas.map(cardSugestao).join("")}</div>`:""}`;
+}
+
 function cardLugar(p){
-  const id=p.id, novo=String(id).startsWith("novo"), cat=p.category;
-  const insta = p.instagram?`<a href="${esc(instaUrl(p.instagram))}" target="_blank" rel="noopener">${esc(instaTexto(p.instagram))}</a>`:"";
-  const site = p.site?`<a href="${esc(urlSegura(p.site))}" target="_blank" rel="noopener">${esc(p.site)}</a>`:"";
-  const maps = p.maps?`<a href="${esc(urlSegura(p.maps))}" target="_blank" rel="noopener">Abrir mapa</a>`:"";
-  const auto = !novo && !p.maps && mapsUrl(p);
+  const id=p.id, novo=ehNovo(id), cat=p.category;
+  const insta=p.instagram?`<a href="${esc(instaUrl(p.instagram))}" target="_blank" rel="noopener">${esc(instaTexto(p.instagram))}</a>`:"";
+  const site=p.site?`<a href="${esc(urlSegura(p.site))}" target="_blank" rel="noopener">${esc(linkTexto(p.site))}</a>`:"";
+  const maps=p.maps?`<a href="${esc(urlSegura(p.maps))}" target="_blank" rel="noopener">Abrir mapa</a>`:"";
+  const auto=!novo&&!p.maps&&mapsUrl(p);
+  const delK=chave("places",id,"_excluir"), del=unlocked.has(delK);
   return `<article class="card ${novo?"novo":""}" aria-label="${novo?"Novo lugar":esc(p.name||"Lugar")}">
     ${novo?"":blocoFoto("places",id,p.photo_url,ICON_CAT[cat],p.name||"lugar")}
     <div class="corpo">
       ${novo?`<p class="rotulo-novo">Adicionar lugar</p>`:""}
-      ${campoTexto({t:"places",id,c:"name",valor:p.name,rotulo:"Nome do lugar",placeholder:"Ex.: Confeitaria Colombo",cat})}
+      ${campoTexto({t:"places",id,c:"name",valor:p.name,rotulo:"Nome do lugar",placeholder:"Ex.: Confeitaria Colombo"})}
       ${campoTexto({t:"places",id,c:"address",valor:p.address,rotulo:"Bairro / endereço",placeholder:"Ex.: Copacabana"})}
       ${campoTexto({t:"places",id,c:"instagram",valor:p.instagram,rotulo:"Instagram",placeholder:"@perfil",link:insta})}
       ${campoTexto({t:"places",id,c:"site",valor:p.site,rotulo:"Site",placeholder:"www.site.com.br",link:site})}
       ${campoTexto({t:"places",id,c:"maps",valor:p.maps,rotulo:"Link do Google Maps (opcional)",placeholder:"Cole o link ou deixe vazio",link:maps})}
-      ${auto?`<p style="margin:-.4rem 0 .8rem;font-size:.9rem"><a href="${esc(auto)}" target="_blank" rel="noopener">Ver no Google Maps</a></p>`:""}
+      ${auto?`<p style="margin:-.4rem 0 .8rem;font-size:.92rem"><a href="${esc(auto)}" target="_blank" rel="noopener">Ver no Google Maps</a></p>`:""}
       ${campoTexto({t:"places",id,c:"note",valor:p.note,rotulo:"Observação",placeholder:"Ex.: precisa reservar, valor da diária",area:true})}
       ${campoTexto({t:"places",id,c:"recommended_by",valor:p.recommended_by,rotulo:"Quem recomenda",placeholder:"Seu nome"})}
       ${novo?"":`<div class="rodape-card">
-        <button type="button" class="cadeado ${unlocked.has(chave("places",id,"_excluir"))?"":"fechado"}" data-cadeado="${chave("places",id,"_excluir")}" aria-label="${unlocked.has(chave("places",id,"_excluir"))?"Trancar":"Destrancar"} exclusão do lugar">${unlocked.has(chave("places",id,"_excluir"))?ICON_ABERTO:ICON_FECHADO}</button>
-        <button type="button" class="btn perigo pequeno" data-excluir-lugar="${id}" ${unlocked.has(chave("places",id,"_excluir"))?"":"disabled"}>Excluir lugar</button></div>`}
+        <button type="button" class="cadeado ${del?"":"fechado"}" data-cadeado="${delK}" aria-label="${del?"Trancar":"Destrancar"} exclusão do lugar">${del?ICON_ABERTO:ICON_FECHADO}</button>
+        <button type="button" class="btn perigo pequeno" data-excluir-lugar="${id}" ${del?"":"disabled"}>Excluir lugar</button></div>`}
     </div></article>`;
 }
-
 function renderGuia(){
-  const main = document.getElementById("conteudo");
-  main.innerHTML = `<h2 class="titulo-dia">Guia do Rio</h2>
+  document.getElementById("conteudo").innerHTML=`<h2 class="titulo">Guia do Rio</h2>
     <p class="sub">Estacionamentos, restaurantes e passeios que a família recomenda. Qualquer um pode adicionar.</p>
-    ${CATS.map(([cat,nome])=>{
-      const ps = state.places.filter(p=>p.category===cat);
-      return `<section class="categoria" aria-labelledby="cat-${cat}"><h3 id="cat-${cat}">${nome} <small style="font-family:Inter;font-size:.9rem;color:var(--cinza)">(${ps.length})</small></h3>
-        <div class="grade">${ps.map(cardLugar).join("")}${cardLugar({id:"novo-"+cat,category:cat})}</div></section>`;
-    }).join("")}`;
-  // os cards "novo-<cat>" são tratados como novos
-  main.querySelectorAll('[data-id^="novo-"]').forEach(el=>el.dataset.cat = el.dataset.id.slice(5));
+    ${CATS.map(([cat,nome])=>{ const ps=state.places.filter(p=>p.category===cat);
+      return `<section aria-labelledby="cat-${cat}"><h3 class="secao" id="cat-${cat}">${nome} (${ps.length})</h3>
+        <div class="grade">${ps.map(cardLugar).join("")}${cardLugar({id:"novo-"+cat,category:cat})}</div></section>`; }).join("")}`;
 }
 
 function render(){
   renderAbas();
-  const main = document.getElementById("conteudo");
-  if(state.error){ main.innerHTML = `<p class="erro">Não foi possível carregar a programação. Verifique a internet e recarregue a página.<br><small>${esc(state.error)}</small></p>`; return; }
+  const main=document.getElementById("conteudo");
+  if(state.error){ main.innerHTML=`<p class="erro">Não foi possível carregar a programação. Verifique a internet e recarregue a página.<br><small>${esc(state.error)}</small></p>`; return; }
   if(!state.loaded) return;
-  const y = window.scrollY;
-  if(atual==="guia") renderGuia(); else renderDia(atual);
+  const y=window.scrollY;
+  if(atual==="inicio") renderInicio(); else if(atual==="sugestoes") renderSugestoes(); else if(atual==="guia") renderGuia(); else renderDia(atual);
   window.scrollTo(0,y);
 }
 
-/* ---------- eventos ---------- */
-function irPara(dest, foco){
-  atual = dest; history.replaceState(null,"","#"+dest); unlocked.clear(); render(); window.scrollTo(0,0);
+/* contagem regressiva */
+function tique(){
+  const el=document.getElementById("contagem"); if(!el) return;
+  let ms=REVEILLON-new Date();
+  if(ms<=0){ el.innerHTML=`<div><b>Feliz</b><small>2027!</small></div>`; document.getElementById("cont-t").textContent="Já é Ano Novo"; return; }
+  const d=Math.floor(ms/864e5); ms%=864e5; const h=Math.floor(ms/36e5); ms%=36e5; const m=Math.floor(ms/6e4); const s=Math.floor(ms%6e4/1e3);
+  el.innerHTML=[[d,"dias"],[h,"horas"],[m,"min"],[s,"seg"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("");
+}
+setInterval(()=>{ if(atual==="inicio") tique(); },1000);
+
+/* ======= eventos ======= */
+function irPara(dest,foco){
+  atual=dest; history.replaceState(null,"","#"+dest); unlocked.clear(); promovendo.clear(); render(); window.scrollTo(0,0);
   if(foco) document.getElementById("tab-"+dest)?.focus();
 }
-document.getElementById("abas").addEventListener("click", e=>{ const b=e.target.closest("[data-ir]"); if(b) irPara(b.dataset.ir); });
-document.getElementById("abas").addEventListener("keydown", e=>{
+const ORDEM=()=>["inicio",...DIAS.map(d=>d[0]),"sugestoes","guia"];
+document.getElementById("abas").addEventListener("click",e=>{ const b=e.target.closest("[data-ir]"); if(b) irPara(b.dataset.ir); });
+document.getElementById("abas").addEventListener("keydown",e=>{
   if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
-  const ids = DIAS.map(d=>d[0]).concat("guia"); let i = ids.indexOf(atual);
-  i = e.key==="ArrowRight"?Math.min(ids.length-1,i+1):e.key==="ArrowLeft"?Math.max(0,i-1):e.key==="Home"?0:ids.length-1;
-  e.preventDefault(); irPara(ids[i], true);
+  const ids=ORDEM(); let i=ids.indexOf(atual);
+  i=e.key==="ArrowRight"?Math.min(ids.length-1,i+1):e.key==="ArrowLeft"?Math.max(0,i-1):e.key==="Home"?0:ids.length-1;
+  e.preventDefault(); irPara(ids[i],true);
 });
 
-const main = document.getElementById("conteudo");
+const main=document.getElementById("conteudo");
 main.addEventListener("click", async e=>{
-  const cad = e.target.closest("[data-cadeado]");
+  const q=e.target.closest("[data-quem]"); if(q){ await pedirNome(); render(); return; }
+  const ir=e.target.closest("[data-ir-dia]"); if(ir){ irPara(ir.dataset.irDia); return; }
+  const cad=e.target.closest("[data-cadeado]");
   if(cad){ const k=cad.dataset.cadeado; unlocked.has(k)?unlocked.delete(k):unlocked.add(k); render();
-    const alvo = document.querySelector(`[data-cadeado="${CSS.escape(k)}"]`); alvo?.focus();
-    if(unlocked.has(k)){ const [t,id,c]=k.split(":"); const campo=document.querySelector(`[data-t="${t}"][data-id="${id}"][data-c="${c}"]`); campo?.focus(); }
+    document.querySelector(`[data-cadeado="${CSS.escape(k)}"]`)?.focus();
+    if(unlocked.has(k)){ const [t,id,c]=k.split(":"); document.querySelector(`[data-t="${t}"][data-id="${id}"][data-c="${c}"]`)?.focus(); }
     return; }
-  const add = e.target.closest("[data-add-pessoa]");
-  if(add){ const inp = main.querySelector(`[data-novo-participante="${add.dataset.addPessoa}"]`); await adicionarPessoa(add.dataset.addPessoa, inp); return; }
-  const rem = e.target.closest("[data-remover-pessoa]");
-  if(rem){ if(await apagar("participants", rem.dataset.removerPessoa)) render(); return; }
-  const exc = e.target.closest("[data-excluir]");
-  if(exc){ if(confirm("Tem certeza? A atividade e a lista de participantes serão apagadas.")){ if(await apagar("activities", exc.dataset.excluir)) render(); } return; }
-  const excL = e.target.closest("[data-excluir-lugar]");
-  if(excL){ if(confirm("Tem certeza que quer excluir este lugar do guia?")){ if(await apagar("places", excL.dataset.excluirLugar)) render(); } return; }
-  const rf = e.target.closest("[data-remover-foto-id]");
-  if(rf){ if(await salvar(rf.dataset.removerFotoT, rf.dataset.removerFotoId, "photo_url", "")){ unlocked.delete(chave(rf.dataset.removerFotoT, rf.dataset.removerFotoId,"photo_url")); render(); } return; }
-  const cp = e.target.closest("[data-copiar]");
-  if(cp){ const txt = textoResumo(cp.dataset.copiar);
-    try{ await navigator.clipboard.writeText(txt); avisar("Resumo copiado"); }
-    catch{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); avisar("Resumo copiado"); }
-    return; }
+  const rs=e.target.closest("[data-rsvp]"); if(rs){ await marcarPresenca(rs.dataset.act,rs.dataset.rsvp); return; }
+  const re=e.target.closest("[data-reagir]"); if(re){ await reagir(re.dataset.act,re.dataset.reagir); return; }
+  const vt=e.target.closest("[data-votar]"); if(vt){ await votar(vt.dataset.votar); return; }
+  const pa=e.target.closest("[data-prom-abrir]"); if(pa){ const id=pa.dataset.promAbrir; promovendo.has(id)?promovendo.delete(id):promovendo.add(id); render(); document.querySelector(`[data-prom-hora="${id}"]`)?.focus(); return; }
+  const po=e.target.closest("[data-prom-ok]"); if(po){ const id=po.dataset.promOk;
+    await promover(id, main.querySelector(`[data-prom-dia="${id}"]`)?.value, main.querySelector(`[data-prom-hora="${id}"]`)?.value.trim()); return; }
+  const add=e.target.closest("[data-add-pessoa]"); if(add){ await adicionarPessoa(add.dataset.addPessoa); return; }
+  const rem=e.target.closest("[data-remover-pessoa]"); if(rem){ if(await apagar("participants",rem.dataset.removerPessoa)) render(); return; }
+  const exc=e.target.closest("[data-excluir]"); if(exc){ if(confirm("Tem certeza? A atividade e a lista de presença serão apagadas.")){ if(await apagar("activities",exc.dataset.excluir)) render(); } return; }
+  const exS=e.target.closest("[data-excluir-sug]"); if(exS){ if(confirm("Tem certeza que quer excluir esta sugestão?")){ if(await apagar("suggestions",exS.dataset.excluirSug)) render(); } return; }
+  const exL=e.target.closest("[data-excluir-lugar]"); if(exL){ if(confirm("Tem certeza que quer excluir este lugar do guia?")){ if(await apagar("places",exL.dataset.excluirLugar)) render(); } return; }
+  const rf=e.target.closest("[data-remover-foto-id]"); if(rf){ if(await salvar(rf.dataset.removerFotoT,rf.dataset.removerFotoId,"photo_url","")){ unlocked.delete(chave(rf.dataset.removerFotoT,rf.dataset.removerFotoId,"photo_url")); render(); } return; }
+  const cp=e.target.closest("[data-copiar]");
+  if(cp){ const txt=textoResumo(cp.dataset.copiar);
+    try{ await navigator.clipboard.writeText(txt); }catch{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+    avisar("Resumo copiado. É só colar no WhatsApp"); return; }
 });
+main.addEventListener("toggle", e=>{ const d=e.target.closest?.("[data-lista]"); if(d){ d.open?abertos.add(d.dataset.lista):abertos.delete(d.dataset.lista); } }, true);
 
-async function adicionarPessoa(actId, inp){
-  const nome = (inp?.value||"").trim(); if(!nome) { inp?.focus(); return; }
-  inp.value = "";
-  const r = await inserir("participants", { activity_id: actId, name: nome.slice(0,80) });
-  if(r){ render(); main.querySelector(`[data-novo-participante="${actId}"]`)?.focus(); }
+async function adicionarPessoa(actId){
+  const inp=main.querySelector(`[data-novo-participante="${actId}"]`), sel=main.querySelector(`[data-novo-status="${actId}"]`);
+  const nome=(inp?.value||"").trim(); if(!nome){ inp?.focus(); return; }
+  if(pessoasDe(actId).some(p=>mesmoNome(p.name,nome))){ avisar(`${nome} já está na lista`); return; }
+  inp.value=""; const st=sel?.value||"vou";
+  const r=await inserir("participants",{activity_id:actId,name:nome.slice(0,80),status:st}, st==="vou"?"Presença confirmada!":"Anotado");
+  if(r){ abertos.add(actId); if(st==="vou") confete(); render(); main.querySelector(`[data-novo-participante="${actId}"]`)?.focus(); }
 }
 main.addEventListener("keydown", async e=>{
-  const np = e.target.closest("[data-novo-participante]");
-  if(np && e.key==="Enter"){ e.preventDefault(); await adicionarPessoa(np.dataset.novoParticipante, np); return; }
-  if(e.key==="Enter" && e.target.matches('input[data-c]')){ e.preventDefault(); e.target.blur(); }
+  const np=e.target.closest("[data-novo-participante]");
+  if(np&&e.key==="Enter"){ e.preventDefault(); await adicionarPessoa(np.dataset.novoParticipante); return; }
+  const ph=e.target.closest("[data-prom-hora]");
+  if(ph&&e.key==="Enter"){ e.preventDefault(); const id=ph.dataset.promHora; await promover(id, main.querySelector(`[data-prom-dia="${id}"]`)?.value, ph.value.trim()); return; }
+  if(e.key==="Enter"&&e.target.matches("input[data-c]")){ e.preventDefault(); e.target.blur(); }
 });
-
+main.addEventListener("submit", async e=>{
+  if(e.target.id!=="form-sug") return; e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const titulo=v("ns-titulo"); if(!titulo){ document.getElementById("ns-titulo").focus(); return; }
+  const autor=v("ns-autor"); if(autor&&!meuNome){ meuNome=autor.slice(0,80); ls.set("nome",meuNome); atualizarEu(); }
+  const r=await inserir("suggestions",{title:titulo.slice(0,200),description:v("ns-desc"),link:v("ns-link"),suggested_day:v("ns-dia")||null,author:autor},"Sugestão enviada!");
+  if(r){ meusVotos.add(r.id); await sb.rpc("votar",{sugestao:r.id,delta:1}).then(({data})=>{ if(data!=null) r.votes=data; }); ls.set("votos",[...meusVotos]); confete(); render(); }
+});
 main.addEventListener("change", async e=>{
-  const el = e.target;
-  if(el.matches("[data-foto-id]")){
-    const f = el.files?.[0]; if(!f) return;
-    avisar("Enviando foto…");
-    const url = await enviarFoto(f);
-    if(url && await salvar(el.dataset.fotoT, el.dataset.fotoId, "photo_url", url)){ unlocked.delete(chave(el.dataset.fotoT, el.dataset.fotoId,"photo_url")); render(); }
-    return;
-  }
-  if(el.matches("select[data-c]")){
-    const v = el.value || null;
-    if(await salvar("activities", el.dataset.id, "place_id", v)){ unlocked.delete(chave("activities",el.dataset.id,"place_id")); renderPendente=false; render(); }
-  }
+  const el=e.target;
+  if(el.matches("[data-foto-id]")){ const f=el.files?.[0]; if(!f) return; avisar("Enviando foto…");
+    const url=await enviarFoto(f); if(url&&await salvar(el.dataset.fotoT,el.dataset.fotoId,"photo_url",url)){ unlocked.delete(chave(el.dataset.fotoT,el.dataset.fotoId,"photo_url")); render(); } return; }
+  if(el.matches("[data-status-pessoa]")){ await salvar("participants",el.dataset.statusPessoa,"status",el.value); return; }
+  if(el.matches("select[data-c]")){ if(await salvar("activities",el.dataset.id,"place_id",el.value||null)){ unlocked.delete(chave("activities",el.dataset.id,"place_id")); renderPendente=false; render(); } }
 });
-
 main.addEventListener("focusout", async e=>{
-  const el = e.target;
-  if(!el.matches("input[data-c], textarea[data-c]") || el.readOnly) return;
-  const { t, id, c } = el.dataset;
-  const valor = (c==="name") ? el.value.trim().slice(0,80) : el.value.trim();
-  // card novo: cria o registro no primeiro campo preenchido
-  if(id==="novo" || id.startsWith("novo-")){
+  const el=e.target;
+  if(!el.matches("input[data-c], textarea[data-c]")||el.readOnly) return;
+  const {t,id,c}=el.dataset; const valor=(c==="name")?el.value.trim().slice(0,80):el.value.trim();
+  if(ehNovo(id)){
     if(!valor) return;
-    const dados = { [c]: valor };
-    if(t==="activities") dados.day = atual; else dados.category = id.slice(5);
-    const r = await inserir(t, dados);
-    if(r){ renderPendente=false; render();
-      const prox = main.querySelector(`[data-t="${t}"][data-id="${r.id}"]:not([readonly])`); prox?.focus(); }
+    const dados={[c]:valor}; if(t==="activities") dados.day=atual; else dados.category=id.slice(5);
+    const r=await inserir(t,dados);
+    if(r){ renderPendente=false; render(); main.querySelector(`[data-t="${t}"][data-id="${r.id}"]:not([readonly])`)?.focus(); }
     return;
   }
-  const reg = state[t].find(x=>x.id===id); if(!reg) return;
-  if(c==="name" && !valor){ el.value = reg.name; unlocked.delete(chave(t,id,c)); renderPendente=false; render(); return; }
-  if((reg[c]||"") === valor){ if(valor){ unlocked.delete(chave(t,id,c)); renderPendente=true; } return; }
-  if(await salvar(t, id, c, valor)){ unlocked.delete(chave(t,id,c)); renderPendente=true; }
+  const reg=state[t].find(x=>x.id===id); if(!reg) return;
+  if(c==="name"&&!valor){ el.value=reg.name; unlocked.delete(chave(t,id,c)); renderPendente=true; return; }
+  if((reg[c]||"")===valor){ if(valor){ unlocked.delete(chave(t,id,c)); renderPendente=true; } return; }
+  if(await salvar(t,id,c,valor)){ unlocked.delete(chave(t,id,c)); renderPendente=true; }
 });
 
-/* ---------- início ---------- */
-(function inicio(){
-  const h = location.hash.slice(1);
-  const hoje = new Date(); const iso = new Date(hoje.getTime()-hoje.getTimezoneOffset()*60000).toISOString().slice(0,10);
-  atual = (h==="guia"||infoDia(h)) ? h : (infoDia(iso) ? iso : DIAS[0][0]);
-  renderAbas();
-  carregar();
-  sb.channel("familia").on("postgres_changes",{event:"*",schema:"public"}, agendarRecarga).subscribe();
-  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) agendarRecarga(); });
+/* ======= início ======= */
+(function(){
+  document.getElementById("nome-evento").innerHTML=`${esc(NOME_EVENTO.inicio)} <span>${esc(NOME_EVENTO.destaque)}</span>`;
+  document.title=`${NOME_EVENTO.inicio} ${NOME_EVENTO.destaque} · Rio de Janeiro`;
+  atualizarEu();
+  const h=location.hash.slice(1);
+  atual=(["inicio","sugestoes","guia"].includes(h)||infoDia(h))?h:"inicio";
+  renderAbas(); carregar();
+  sb.channel("familia").on("postgres_changes",{event:"*",schema:"public"},agendarRecarga).subscribe();
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) agendarRecarga(); });
 })();
 </script>
 </body>
